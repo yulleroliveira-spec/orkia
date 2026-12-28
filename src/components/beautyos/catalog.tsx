@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { useBeautyOS } from "./provider";
+import { useOrkia } from "./provider";
 import { Panel } from "./shell";
 import { EmptyState, Modal, Section, SubmitButton, closeDialog } from "./ui";
 import { channelLabel, formatDay, formatPhone, formatReais, orderPaid, orderTotal, todayIso, type Client } from "@/lib/beautyos-data";
 
 export function ClientsPage({ query = "", removed = false }: { query?: string | undefined; removed?: boolean }) {
-  const { clients, addClient } = useBeautyOS();
+  const { clients, addClient } = useOrkia();
   const needle = query.trim().toLowerCase();
   const rows = clients.filter((client) => {
     if (removed ? client.active : !client.active) return false;
@@ -49,7 +49,7 @@ export function ClientsPage({ query = "", removed = false }: { query?: string | 
 }
 
 export function ClientDetailPage({ id }: { id: string }) {
-  const { clients, orders, appointments, clientPackages } = useBeautyOS();
+  const { clients, orders, appointments, clientPackages } = useOrkia();
   const client = clients.find((item) => item.id === id);
   if (!client) return <Panel title="Cliente"><div className="alert alert-warning">Cliente não encontrado. <Link to="/clientes">Voltar</Link></div></Panel>;
   const history = orders.filter((order) => order.clientId === client.id);
@@ -71,12 +71,12 @@ export function ClientDetailPage({ id }: { id: string }) {
           </Section></div>
           <div className="col-lg-6"><Section title="Próximos horários" meta={`${future.length}`}>
             {future.length === 0 ? <EmptyState>Nenhum horário futuro.</EmptyState> : null}
-            {future.map((item) => <div className="queue-row" key={item.id}><strong>{formatDay(item.day)} · {item.start}</strong><span>{item.serviceName}</span></div>)}
+            {future.map((item) => <div className="queue-row" key={item.id}><strong className="mono">{formatDay(item.day)} · {item.start}</strong><span>{item.serviceName}</span></div>)}
           </Section></div>
         </div>
         <Section title="Histórico de comandas" meta={formatReais(spent)}>
           {history.length === 0 ? <EmptyState>Nenhuma visita registrada.</EmptyState> : null}
-          {history.map((order) => <div className="queue-row" key={order.id}><Link to="/comandas/$id" params={{ id: order.id }}>{formatDay(order.day)}</Link><span>{order.lines.map((line) => line.name).join(" · ")}</span><span>{formatReais(orderTotal(order))}</span><span>{order.status}</span></div>)}
+          {history.map((order) => <div className="queue-row" key={order.id}><Link to="/comandas/$id" params={{ id: order.id }}>{formatDay(order.day)}</Link><span>{order.lines.map((line) => line.name).join(" · ")}</span><span className="mono">{formatReais(orderTotal(order))}</span><span>{order.status}</span></div>)}
         </Section>
       </div>
     </Panel>
@@ -84,7 +84,7 @@ export function ClientDetailPage({ id }: { id: string }) {
 }
 
 export function ClientOriginPage() {
-  const { clients } = useBeautyOS();
+  const { clients } = useOrkia();
   const channels = ["instagram", "whatsapp", "indicacao", "porta", "google", "nao_informado"] as const;
   return (
     <Panel title="Origem dos clientes">
@@ -94,7 +94,7 @@ export function ClientOriginPage() {
 }
 
 export function ServicesPage() {
-  const { services, professionals, addService } = useBeautyOS();
+  const { services, professionals, addService } = useOrkia();
   return (
     <Panel title="Serviços">
       <div className="desk">
@@ -110,75 +110,75 @@ export function ServicesPage() {
           </Modal>
           <Link className="btn btn-outline" to="/servicos/periodo">Venda, uso e avulso</Link><span className="badge bg-secondary-lt">{services.length}</span>
         </div>
-        <div className="queue" style={{ overflowX: "auto" }}><table><thead><tr><th>Nome</th><th>Grupo</th><th>Tempo</th><th>Avulso</th><th>Comissão</th><th>Volta</th><th>Quem faz</th><th /></tr></thead><tbody>{services.map((service) => <tr key={service.id}><td>{service.name}</td><td>{service.group || "—"}</td><td>{service.durationMin} min</td><td>{formatReais(service.priceCents)}</td><td>{service.commissionPercent}%</td><td>{service.returnDays == null ? "sem volta" : `${service.returnDays} dias`}</td><td>{professionals.filter((person) => person.serviceIds.includes(service.id)).map((person) => person.nickname).join(", ")}</td><td><Link to="/servicos/$id" params={{ id: service.id }}>Abrir</Link></td></tr>)}</tbody></table></div>
+        <div className="queue" style={{ overflowX: "auto" }}><table><thead><tr><th>Nome</th><th>Grupo</th><th>Tempo</th><th>Avulso</th><th>Comissão</th><th>Volta</th><th>Quem faz</th><th /></tr></thead><tbody>{services.map((service) => <tr key={service.id}><td>{service.name}</td><td>{service.group || "—"}</td><td>{service.durationMin} min</td><td className="mono">{formatReais(service.priceCents)}</td><td>{service.commissionPercent}%</td><td>{service.returnDays == null ? "sem volta" : `${service.returnDays} dias`}</td><td>{professionals.filter((person) => person.serviceIds.includes(service.id)).map((person) => person.nickname).join(", ")}</td><td><Link to="/servicos/$id" params={{ id: service.id }}>Abrir</Link></td></tr>)}</tbody></table></div>
       </div>
     </Panel>
   );
 }
 
 export function ServiceDetailPage({ id }: { id: string }) {
-  const { services, professionals } = useBeautyOS();
+  const { services, professionals } = useOrkia();
   const service = services.find((item) => item.id === id);
   if (!service) return <Panel title="Serviço"><div className="alert alert-warning">Serviço não encontrado.</div></Panel>;
-  return <Panel title={service.name}><div className="desk"><div className="order-hero"><div className="order-hero-main"><h2>{service.name}</h2><p className="meta">{service.group} · {service.durationMin} minutos</p></div><div className="order-hero-side"><div className="subheader">Preço avulso</div><div className="h1">{formatReais(service.priceCents)}</div><div className="text-secondary">Comissão {service.commissionPercent}%</div></div></div><Section title="Quem executa"><div className="queue" style={{ overflowX: "auto" }}><table><thead><tr><th>Profissional</th><th>Tempo</th><th>Valor</th><th>Comissão</th></tr></thead><tbody>{professionals.filter((person) => person.serviceIds.includes(service.id)).map((person) => <tr key={person.id}><td>{person.name}</td><td>{service.durationMin} min <span className="text-secondary">padrão</span></td><td>{formatReais(service.priceCents)} <span className="text-secondary">padrão</span></td><td>{service.commissionPercent}%</td></tr>)}</tbody></table></div></Section></div></Panel>;
+  return <Panel title={service.name}><div className="desk"><div className="order-hero"><div className="order-hero-main"><h2>{service.name}</h2><p className="meta">{service.group} · {service.durationMin} minutos</p></div><div className="order-hero-side"><div className="subheader">Preço avulso</div><div className="h1">{formatReais(service.priceCents)}</div><div className="text-secondary">Comissão {service.commissionPercent}%</div></div></div><Section title="Quem executa"><div className="queue" style={{ overflowX: "auto" }}><table><thead><tr><th>Profissional</th><th>Tempo</th><th>Valor</th><th>Comissão</th></tr></thead><tbody>{professionals.filter((person) => person.serviceIds.includes(service.id)).map((person) => <tr key={person.id}><td>{person.name}</td><td>{service.durationMin} min <span className="text-secondary">padrão</span></td><td className="mono">{formatReais(service.priceCents)} <span className="text-secondary">padrão</span></td><td>{service.commissionPercent}%</td></tr>)}</tbody></table></div></Section></div></Panel>;
 }
 
 export function ServicePeriodPage() {
-  const { services, packages } = useBeautyOS();
-  return <Panel title="Venda, uso e avulso"><div className="desk"><p className="desk-hint">Cada serviço tem um preço avulso. Dentro do pacote, o preço interno de cada ida é usado na comissão, sem cobrar o cliente de novo.</p><div className="queue" style={{ overflowX: "auto" }}><table><thead><tr><th>Serviço</th><th>Avulso</th><th>Pacote</th><th>Preço interno</th><th>Diferença</th></tr></thead><tbody>{packages.flatMap((item) => item.items.map((line) => { const service = services.find((entry) => entry.name === line.name); return <tr key={`${item.id}-${line.name}`}><td>{line.name}</td><td>{service ? formatReais(service.priceCents) : "—"}</td><td>{item.name}</td><td>{formatReais(line.internalPriceCents)}</td><td>{service ? formatReais(line.internalPriceCents - service.priceCents) : "—"}</td></tr>; }))}</tbody></table></div></div></Panel>;
+  const { services, packages } = useOrkia();
+  return <Panel title="Venda, uso e avulso"><div className="desk"><p className="desk-hint">Cada serviço tem um preço avulso. Dentro do pacote, o preço interno de cada ida é usado na comissão, sem cobrar o cliente de novo.</p><div className="queue" style={{ overflowX: "auto" }}><table><thead><tr><th>Serviço</th><th>Avulso</th><th>Pacote</th><th>Preço interno</th><th>Diferença</th></tr></thead><tbody>{packages.flatMap((item) => item.items.map((line) => { const service = services.find((entry) => entry.name === line.name); return <tr key={`${item.id}-${line.name}`}><td>{line.name}</td><td>{service ? formatReais(service.priceCents) : "—"}</td><td>{item.name}</td><td className="mono">{formatReais(line.internalPriceCents)}</td><td>{service ? formatReais(line.internalPriceCents - service.priceCents) : "—"}</td></tr>; }))}</tbody></table></div></div></Panel>;
 }
 
 export function ProfessionalsPage() {
-  const { professionals, services } = useBeautyOS();
+  const { professionals, services } = useOrkia();
   return <Panel title="Profissionais"><div className="desk"><div className="desk-bar"><span className="badge bg-secondary-lt">{professionals.length} ativos</span></div><div className="queue" style={{ overflowX: "auto" }}><table><thead><tr><th>Nome</th><th>Celular</th><th>Serviços</th><th>Agenda</th><th /></tr></thead><tbody>{professionals.map((person) => <tr key={person.id}><td><span className="avatar avatar-sm me-2" style={{ background: person.color }} />{person.name}</td><td>{formatPhone(person.phone)}</td><td>{person.serviceIds.map((id) => services.find((service) => service.id === id)?.name).filter(Boolean).join(", ")}</td><td><span className="badge bg-green-lt text-green">ativa</span></td><td><Link to="/profissionais/$id" params={{ id: person.id }}>Abrir</Link></td></tr>)}</tbody></table></div></div></Panel>;
 }
 
 export function ProfessionalDetailPage({ id }: { id: string }) {
-  const { professionals, services } = useBeautyOS();
+  const { professionals, services } = useOrkia();
   const person = professionals.find((item) => item.id === id);
   if (!person) return <Panel title="Profissional"><div className="alert alert-warning">Profissional não encontrado.</div></Panel>;
-  return <Panel title={person.name}><div className="desk"><div className="order-hero"><div className="order-hero-main"><h2>{person.name}</h2><p className="meta">{formatPhone(person.phone)}</p></div><div className="order-hero-side"><div className="subheader">Serviços na ficha</div><div className="h1">{person.serviceIds.length}</div></div></div><Section title="Serviços, tempo e comissão"><table><thead><tr><th>Serviço</th><th>Tempo</th><th>Valor</th><th>Comissão</th></tr></thead><tbody>{services.filter((service) => person.serviceIds.includes(service.id)).map((service) => <tr key={service.id}><td>{service.name}</td><td>{service.durationMin} min</td><td>{formatReais(service.priceCents)}</td><td>{service.commissionPercent}%</td></tr>)}</tbody></table></Section><Section title="Horário fixo"><div className="queue" style={{ overflowX: "auto" }}><table><thead><tr><th>Dia</th><th>Período 1</th><th>Período 2</th></tr></thead><tbody>{["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"].map((day, index) => <tr key={day}><td>{day}</td><td>{index === 5 ? "09:00–13:00" : "09:00–12:00"}</td><td>{index === 5 ? "—" : "13:00–19:00"}</td></tr>)}</tbody></table></div></Section></div></Panel>;
+  return <Panel title={person.name}><div className="desk"><div className="order-hero"><div className="order-hero-main"><h2>{person.name}</h2><p className="meta">{formatPhone(person.phone)}</p></div><div className="order-hero-side"><div className="subheader">Serviços na ficha</div><div className="h1">{person.serviceIds.length}</div></div></div><Section title="Serviços, tempo e comissão"><table><thead><tr><th>Serviço</th><th>Tempo</th><th>Valor</th><th>Comissão</th></tr></thead><tbody>{services.filter((service) => person.serviceIds.includes(service.id)).map((service) => <tr key={service.id}><td>{service.name}</td><td>{service.durationMin} min</td><td className="mono">{formatReais(service.priceCents)}</td><td>{service.commissionPercent}%</td></tr>)}</tbody></table></Section><Section title="Horário fixo"><div className="queue" style={{ overflowX: "auto" }}><table><thead><tr><th>Dia</th><th>Período 1</th><th>Período 2</th></tr></thead><tbody>{["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"].map((day, index) => <tr key={day}><td>{day}</td><td>{index === 5 ? "09:00–13:00" : "09:00–12:00"}</td><td>{index === 5 ? "—" : "13:00–19:00"}</td></tr>)}</tbody></table></div></Section></div></Panel>;
 }
 
 export function PackagesPage() {
-  const { packages } = useBeautyOS();
-  return <Panel title="Pacotes"><div className="desk"><div className="desk-bar"><Link className="btn btn-outline" to="/pacotes/vendidos">Vendidos</Link><Link className="btn btn-outline" to="/pacotes/relatorio">Relatório</Link><span className="badge bg-secondary-lt">{packages.length}</span></div><div className="queue" style={{ overflowX: "auto" }}><table><thead><tr><th>Nome</th><th>Itens</th><th>Validade</th><th>Preço</th><th>Comissão da venda</th><th>Situação</th><th /></tr></thead><tbody>{packages.map((item) => <tr key={item.id}><td>{item.name}</td><td>{item.items.map((line) => `${line.qty} ${line.name}`).join(" · ")}</td><td>{item.validityDays} dias do primeiro uso</td><td>{formatReais(item.priceCents)}</td><td>{item.saleCommissionPercent}%</td><td><span className="badge bg-green-lt text-green">à venda</span></td><td><Link to="/pacotes/$id" params={{ id: item.id }}>Abrir</Link></td></tr>)}</tbody></table></div></div></Panel>;
+  const { packages } = useOrkia();
+  return <Panel title="Pacotes"><div className="desk"><div className="desk-bar"><Link className="btn btn-outline" to="/pacotes/vendidos">Vendidos</Link><Link className="btn btn-outline" to="/pacotes/relatorio">Relatório</Link><span className="badge bg-secondary-lt">{packages.length}</span></div><div className="queue" style={{ overflowX: "auto" }}><table><thead><tr><th>Nome</th><th>Itens</th><th>Validade</th><th>Preço</th><th>Comissão da venda</th><th>Situação</th><th /></tr></thead><tbody>{packages.map((item) => <tr key={item.id}><td>{item.name}</td><td>{item.items.map((line) => `${line.qty} ${line.name}`).join(" · ")}</td><td>{item.validityDays} dias do primeiro uso</td><td className="mono">{formatReais(item.priceCents)}</td><td>{item.saleCommissionPercent}%</td><td><span className="badge bg-green-lt text-green">à venda</span></td><td><Link to="/pacotes/$id" params={{ id: item.id }}>Abrir</Link></td></tr>)}</tbody></table></div></div></Panel>;
 }
 
 export function PackageDetailPage({ id }: { id: string }) {
-  const { packages } = useBeautyOS();
+  const { packages } = useOrkia();
   const item = packages.find((entry) => entry.id === id);
   if (!item) return <Panel title="Pacote"><div className="alert alert-warning">Pacote não encontrado.</div></Panel>;
-  return <Panel title={item.name}><div className="desk"><div className="order-hero"><div className="order-hero-main"><h2>{item.name}</h2><p className="meta">Validade de {item.validityDays} dias a partir do primeiro uso</p></div><div className="order-hero-side"><div className="subheader">Preço do pacote</div><div className="h1">{formatReais(item.priceCents)}</div></div></div><Section title="Itens e preços internos"><table><thead><tr><th>Item</th><th>Quantidade</th><th>Preço interno</th><th>Total</th></tr></thead><tbody>{item.items.map((line) => <tr key={line.name}><td>{line.name}</td><td>{line.qty}</td><td>{formatReais(line.internalPriceCents)}</td><td>{formatReais(line.internalPriceCents * line.qty)}</td></tr>)}</tbody></table></Section></div></Panel>;
+  return <Panel title={item.name}><div className="desk"><div className="order-hero"><div className="order-hero-main"><h2>{item.name}</h2><p className="meta">Validade de {item.validityDays} dias a partir do primeiro uso</p></div><div className="order-hero-side"><div className="subheader">Preço do pacote</div><div className="h1">{formatReais(item.priceCents)}</div></div></div><Section title="Itens e preços internos"><table><thead><tr><th>Item</th><th>Quantidade</th><th>Preço interno</th><th>Total</th></tr></thead><tbody>{item.items.map((line) => <tr key={line.name}><td>{line.name}</td><td>{line.qty}</td><td className="mono">{formatReais(line.internalPriceCents)}</td><td className="mono">{formatReais(line.internalPriceCents * line.qty)}</td></tr>)}</tbody></table></Section></div></Panel>;
 }
 
 export function SoldPackagesPage() {
-  const { clientPackages } = useBeautyOS();
-  return <Panel title="Pacotes vendidos"><div className="desk"><div className="desk-bar"><Link className="btn btn-outline" to="/pacotes">Catálogo</Link><span className="badge bg-secondary-lt">{clientPackages.length}</span></div><div className="queue" style={{ overflowX: "auto" }}><table><thead><tr><th>Cliente</th><th>Pacote</th><th>Usadas</th><th>Próxima ida</th><th>Situação</th><th>Pago</th><th /></tr></thead><tbody>{clientPackages.map((item) => <tr key={item.id}><td>{item.clientName}</td><td>{item.packageName}</td><td>{item.used}/{item.total}</td><td>{item.nextVisit ?? (item.status === "ativa" ? "falta agendar" : "—")}</td><td>{item.status}</td><td>{formatReais(item.paidCents)}</td><td><Link to="/pacotes/vendidos/$id" params={{ id: item.id }}>Abrir</Link></td></tr>)}</tbody></table></div></div></Panel>;
+  const { clientPackages } = useOrkia();
+  return <Panel title="Pacotes vendidos"><div className="desk"><div className="desk-bar"><Link className="btn btn-outline" to="/pacotes">Catálogo</Link><span className="badge bg-secondary-lt">{clientPackages.length}</span></div><div className="queue" style={{ overflowX: "auto" }}><table><thead><tr><th>Cliente</th><th>Pacote</th><th>Usadas</th><th>Próxima ida</th><th>Situação</th><th>Pago</th><th /></tr></thead><tbody>{clientPackages.map((item) => <tr key={item.id}><td>{item.clientName}</td><td>{item.packageName}</td><td>{item.used}/{item.total}</td><td>{item.nextVisit ?? (item.status === "ativa" ? "falta agendar" : "—")}</td><td>{item.status}</td><td className="mono">{formatReais(item.paidCents)}</td><td><Link to="/pacotes/vendidos/$id" params={{ id: item.id }}>Abrir</Link></td></tr>)}</tbody></table></div></div></Panel>;
 }
 
 export function SoldPackageDetailPage({ id }: { id: string }) {
-  const { clientPackages } = useBeautyOS();
+  const { clientPackages } = useOrkia();
   const item = clientPackages.find((entry) => entry.id === id);
   if (!item) return <Panel title="Pacote vendido"><div className="alert alert-warning">Venda não encontrada.</div></Panel>;
   return <Panel title={`${item.packageName} · ${item.clientName}`}><div className="desk"><div className="order-hero"><div className="order-hero-main"><h2>{item.clientName}</h2><p className="meta">{item.packageName} · vendido em {formatDay(item.soldOn)}</p></div><div className="order-hero-side"><div className="subheader">Idas utilizadas</div><div className="h1">{item.used} de {item.total}</div><div className="text-secondary">{item.nextVisit ?? "falta agendar"}</div></div></div><Section title="Idas"><div className="stack">{Array.from({ length: item.total }, (_, index) => <div className="queue-row" key={index}><strong>Ida {index + 1}</strong><span>{index < item.used ? "realizada" : index === item.used && item.nextVisit ? item.nextVisit : "falta agendar"}</span></div>)}</div></Section></div></Panel>;
 }
 
 export function PackageReportPage() {
-  const { packages, clientPackages } = useBeautyOS();
+  const { packages, clientPackages } = useOrkia();
   const sold = clientPackages.reduce((sum, item) => sum + item.priceCents, 0);
-  return <Panel title="Relatório de pacotes"><div className="desk"><div className="row row-deck row-cards mb-3"><div className="col-sm-6 col-lg-4"><div className="card"><div className="card-body"><div className="subheader">Vendidos</div><div className="h1">{clientPackages.length}</div></div></div></div><div className="col-sm-6 col-lg-4"><div className="card"><div className="card-body"><div className="subheader">Valor vendido</div><div className="h1">{formatReais(sold)}</div></div></div></div><div className="col-sm-6 col-lg-4"><div className="card"><div className="card-body"><div className="subheader">Mais vendido</div><div className="h1">{packages[0]?.name ?? "—"}</div></div></div></div></div><Section title="Desempenho por pacote"><table><thead><tr><th>Pacote</th><th>Vendas</th><th>Idas usadas</th><th>Valor</th></tr></thead><tbody>{packages.map((item) => { const rows = clientPackages.filter((sale) => sale.packageId === item.id); return <tr key={item.id}><td>{item.name}</td><td>{rows.length}</td><td>{rows.reduce((sum, sale) => sum + sale.used, 0)}</td><td>{formatReais(rows.reduce((sum, sale) => sum + sale.priceCents, 0))}</td></tr>; })}</tbody></table></Section></div></Panel>;
+  return <Panel title="Relatório de pacotes"><div className="desk"><div className="row row-deck row-cards mb-3"><div className="col-sm-6 col-lg-4"><div className="card lift"><div className="card-body"><div className="subheader">Vendidos</div><div className="h1">{clientPackages.length}</div></div></div></div><div className="col-sm-6 col-lg-4"><div className="card lift"><div className="card-body"><div className="subheader">Valor vendido</div><div className="h1">{formatReais(sold)}</div></div></div></div><div className="col-sm-6 col-lg-4"><div className="card lift"><div className="card-body"><div className="subheader">Mais vendido</div><div className="h1">{packages[0]?.name ?? "—"}</div></div></div></div></div><Section title="Desempenho por pacote"><table><thead><tr><th>Pacote</th><th>Vendas</th><th>Idas usadas</th><th>Valor</th></tr></thead><tbody>{packages.map((item) => { const rows = clientPackages.filter((sale) => sale.packageId === item.id); return <tr key={item.id}><td>{item.name}</td><td>{rows.length}</td><td>{rows.reduce((sum, sale) => sum + sale.used, 0)}</td><td className="mono">{formatReais(rows.reduce((sum, sale) => sum + sale.priceCents, 0))}</td></tr>; })}</tbody></table></Section></div></Panel>;
 }
 
 export function BirthdaysPage() {
-  const { clients } = useBeautyOS();
+  const { clients } = useOrkia();
   const today = todayIso().slice(5);
   const rows = clients.filter((client) => client.birthDate).sort((a, b) => (a.birthDate?.slice(5) ?? "").localeCompare(b.birthDate?.slice(5) ?? ""));
-  return <Panel title="Aniversariantes"><div className="desk"><Section title="Clientes" meta={`${rows.length} com data`} >{rows.length === 0 ? <EmptyState>Nenhuma data de nascimento cadastrada.</EmptyState> : null}{rows.map((client) => <div className="queue-row" key={client.id}><Link to="/clientes/$id" params={{ id: client.id }}>{client.name}</Link><span>{client.birthDate?.slice(5) === today ? "hoje" : client.birthDate?.slice(5).split("-").reverse().join("/")}</span><span>{formatPhone(client.phone)}</span></div>)}</Section></div></Panel>;
+  return <Panel title="Aniversariantes"><div className="desk"><Section title="Clientes" meta={`${rows.length} com data`} >{rows.length === 0 ? <EmptyState>Nenhuma data de nascimento cadastrada.</EmptyState> : null}{rows.map((client) => <div className="queue-row" key={client.id}><Link to="/clientes/$id" params={{ id: client.id }}>{client.name}</Link><span>{client.birthDate?.slice(5) === today ? "hoje" : client.birthDate?.slice(5).split("-").reverse().join("/")}</span><span className="mono">{formatPhone(client.phone)}</span></div>)}</Section></div></Panel>;
 }
 
 export function ReturnsPage() {
-  const { clients } = useBeautyOS();
+  const { clients } = useOrkia();
   const rows = clients.filter((client) => client.lastVisit && client.lastVisit < todayIso() && !client.fromOutside);
-  return <Panel title="Volta"><div className="desk"><p className="desk-hint">A volta é calculada pelo serviço e pelo intervalo da ficha. Clientes de fora não entram nesta análise.</p><Section title="Clientes para chamar" meta={`${rows.length}`}>{rows.map((client) => <div className="queue-row" key={client.id}><Link to="/clientes/$id" params={{ id: client.id }}>{client.name}</Link><span>{formatPhone(client.phone)}</span><span>última visita {client.lastVisit ? formatDay(client.lastVisit) : "—"}</span><Link to="/agenda">Agendar</Link></div>)}</Section></div></Panel>;
+  return <Panel title="Volta"><div className="desk"><p className="desk-hint">A volta é calculada pelo serviço e pelo intervalo da ficha. Clientes de fora não entram nesta análise.</p><Section title="Clientes para chamar" meta={`${rows.length}`}>{rows.map((client) => <div className="queue-row" key={client.id}><Link to="/clientes/$id" params={{ id: client.id }}>{client.name}</Link><span className="mono">{formatPhone(client.phone)}</span><span>última visita {client.lastVisit ? formatDay(client.lastVisit) : "—"}</span><Link to="/agenda">Agendar</Link></div>)}</Section></div></Panel>;
 }

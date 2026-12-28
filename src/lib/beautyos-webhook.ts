@@ -15,7 +15,7 @@ function sameSecret(received: string, expected: string) {
 }
 
 export async function webhookGet() {
-  return Response.json({ ok: true, service: "beautyos-evolution-webhook" });
+  return Response.json({ ok: true, service: "orkia-agent-webhook" });
 }
 
 export async function webhookPost(request: Request) {

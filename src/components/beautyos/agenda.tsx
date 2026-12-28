@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { useBeautyOS } from "./provider";
+import { useOrkia } from "./provider";
 import { Panel } from "./shell";
 import { Modal, Section, StatusBadge, SubmitButton, closeDialog } from "./ui";
 import {
@@ -34,7 +34,7 @@ export function AgendaPage({ day = todayIso() }: { day?: string | undefined }) {
     appointments,
     bookAppointment,
     setAppointmentStatus,
-  } = useBeautyOS();
+  } = useOrkia();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const selected = appointments.find((item) => item.id === selectedId);
@@ -69,7 +69,7 @@ export function AgendaPage({ day = todayIso() }: { day?: string | undefined }) {
       <div className="desk">
         <div className="desk-bar">
           <Link className="btn btn-outline" to="/agenda" search={{ dia: shiftDay(day, -1) }}>←</Link>
-          <span className="day-label">{formatDay(day)}</span>
+          <span className="day-label mono">{formatDay(day)}</span>
           <Link className="btn btn-outline" to="/agenda" search={{ dia: shiftDay(day, 1) }}>→</Link>
           <Link className="btn btn-outline" to="/agenda" search={{ dia: todayIso() }}>Hoje</Link>
           <Link className="btn btn-outline" to="/agenda" search={{ dia: shiftDay(start, -7) }}>Sem. ant.</Link>
@@ -148,7 +148,7 @@ export function AgendaPage({ day = todayIso() }: { day?: string | undefined }) {
           </div>
           {roster.map((person) => (
             <section className="board-col" key={person.id}>
-              <header style={{ borderTopColor: person.color }}><strong>{person.nickname || person.name}</strong></header>
+              <header><strong>{person.nickname || person.name}</strong></header>
               <div className="board-grid" style={{ height }}>
                 {marks.map((mark) => <i key={mark} style={{ top: ((mark - START) / 60) * HOUR }} />)}
                 {dayAppointments.filter((item) => item.professionalId === person.id).map((item) => {

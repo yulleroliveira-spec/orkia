@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { useBeautyOS } from "./provider";
+import { useOrkia } from "./provider";
 import { Panel } from "./shell";
 import { EmptyState, Modal, Section, StatusBadge, SubmitButton, closeDialog } from "./ui";
 import { formatDay, formatPhone, formatReais, orderPaid, orderTotal, todayIso } from "@/lib/beautyos-data";
 
 export function DashboardPage() {
-  const { user, clients, products, appointments, orders, clientPackages } = useBeautyOS();
+  const { user, clients, products, appointments, orders, clientPackages } = useOrkia();
   const today = todayIso();
   const todayAppointments = appointments.filter((item) => item.day === today && item.kind === "horario");
   const onFloor = todayAppointments.filter((item) => item.status === "chegou" || item.status === "em_atendimento");
@@ -21,7 +21,7 @@ export function DashboardPage() {
     <Panel title="Início">
       <div className="desk">
         <div className="desk-bar">
-          <span className="day-label">{formatDay(today)}</span>
+          <span className="day-label mono">{formatDay(today)}</span>
           <span className="badge bg-secondary-lt">{todayAppointments.length} horários</span>
           {receivables.length > 0 ? (
             <Link className="badge bg-orange-lt text-orange" to="/financeiro/receber">
@@ -69,16 +69,16 @@ export function DashboardPage() {
 
         <div className="row row-deck row-cards mb-3">
           <div className="col-sm-6 col-lg-3">
-            <div className="card"><div className="card-body"><div className="subheader">Recebido hoje</div><div className="h1 mb-1">{formatReais(received)}</div><div className="text-secondary">{orders.length} comandas no dia</div></div></div>
+            <div className="card lift"><div className="card-body"><div className="subheader">Recebido hoje</div><div className="h1 mb-1">{formatReais(received)}</div><div className="text-secondary">{orders.length} comandas no dia</div></div></div>
           </div>
           <div className="col-sm-6 col-lg-3">
-            <div className="card"><div className="card-body"><div className="subheader">Na casa</div><div className="h1 mb-1">{onFloor.length}</div><div className="text-secondary">chegou ou em atendimento</div></div></div>
+            <div className="card lift"><div className="card-body"><div className="subheader">Na casa</div><div className="h1 mb-1">{onFloor.length}</div><div className="text-secondary">chegou ou em atendimento</div></div></div>
           </div>
           <div className="col-sm-6 col-lg-3">
-            <div className="card"><div className="card-body"><div className="subheader">A receber</div><div className="h1 mb-1">{formatReais(dueTotal)}</div><div className="text-secondary">{receivables.length} comandas com falta</div></div></div>
+            <div className="card lift"><div className="card-body"><div className="subheader">A receber</div><div className="h1 mb-1">{formatReais(dueTotal)}</div><div className="text-secondary">{receivables.length} comandas com falta</div></div></div>
           </div>
           <div className="col-sm-6 col-lg-3">
-            <div className="card"><div className="card-body"><div className="subheader">Pacotes ativos</div><div className="h1 mb-1">{clientPackages.filter((item) => item.status === "ativa").length}</div><div className="text-secondary">créditos e próximas idas</div></div></div>
+            <div className="card lift"><div className="card-body"><div className="subheader">Pacotes ativos</div><div className="h1 mb-1">{clientPackages.filter((item) => item.status === "ativa").length}</div><div className="text-secondary">créditos e próximas idas</div></div></div>
           </div>
         </div>
 
@@ -97,7 +97,7 @@ export function DashboardPage() {
           {todayAppointments.length === 0 ? <EmptyState>Nenhum horário ainda hoje.</EmptyState> : null}
           {todayAppointments.map((item) => (
             <div className="queue-row" key={item.id}>
-              <strong>{item.start}</strong>
+              <strong className="mono">{item.start}</strong>
               <span>{item.clientName}</span>
               <span>{item.serviceName}</span>
               <StatusBadge status={item.status} />
@@ -113,7 +113,7 @@ export function DashboardPage() {
               {receivables.slice(0, 6).map((order) => (
                 <div className="queue-row" key={order.id}>
                   <Link to="/comandas/$id" params={{ id: order.id }}>{order.clientName}</Link>
-                  <span>{formatDay(order.day)}</span>
+                  <span className="mono">{formatDay(order.day)}</span>
                   <span className="badge bg-orange-lt text-orange">falta {formatReais(orderTotal(order) - orderPaid(order))}</span>
                 </div>
               ))}
@@ -139,7 +139,7 @@ export function DashboardPage() {
           {lateClients.slice(0, 5).map((client) => (
             <div className="queue-row" key={client.id}>
               <Link to="/clientes/$id" params={{ id: client.id }}>{client.name}</Link>
-              <span>{formatPhone(client.phone)}</span>
+              <span className="mono">{formatPhone(client.phone)}</span>
               <span>última visita {client.lastVisit ? formatDay(client.lastVisit) : "—"}</span>
               <Link to="/agenda">Agendar</Link>
             </div>

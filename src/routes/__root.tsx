@@ -3,20 +3,23 @@ import { Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scrip
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
-import beautyCss from "../beautyos.css?url";
-import { BeautyOSProvider } from "../components/beautyos/provider";
+import orkiaCss from "../orkia.css?url";
+import { OrkiaProvider } from "../components/beautyos/provider";
 import { supabase } from "../integrations/supabase/client";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { ORKIA_DESCRIPTION } from "../lib/orkia-head";
+
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("orkia-theme");document.documentElement.dataset.theme=t==="barbeiro"?"barbeiro":"salao";}catch(e){document.documentElement.dataset.theme="salao";}})();`;
 
 function NotFoundComponent() {
-  return <div className="bos-auth"><div className="bos-auth-main"><div className="auth-card"><h1 className="h2">Página não encontrada</h1><p className="text-secondary">Este endereço não existe ou foi movido.</p><Link className="btn btn-primary" to="/">Voltar ao painel</Link></div></div></div>;
+  return <div className="auth"><main className="auth-panel"><div className="auth-card"><span className="page-pretitle">Orkia</span><h1>Página não encontrada</h1><p className="text-secondary">Este endereço não existe ou foi movido.</p><Link className="btn btn-primary" to="/">Voltar ao painel</Link></div></main></div>;
 }
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => { reportLovableError(error, { boundary: "tanstack_root_error_component" }); }, [error]);
-  return <div className="bos-auth"><div className="bos-auth-main"><div className="auth-card"><h1 className="h2">Esta página não abriu</h1><p className="text-secondary">Tente novamente. Seus dados não foram alterados.</p><button className="btn btn-primary" onClick={() => { router.invalidate(); reset(); }}>Tentar novamente</button><Link className="btn btn-outline mt-2" to="/">Voltar ao painel</Link></div></div></div>;
+  return <div className="auth"><main className="auth-panel"><div className="auth-card"><span className="page-pretitle">Orkia</span><h1>Esta página não abriu</h1><p className="text-secondary">Tente novamente. Seus dados não foram alterados.</p><button className="btn btn-primary" onClick={() => { router.invalidate(); reset(); }}>Tentar novamente</button><Link className="btn btn-outline mt-2" to="/">Voltar ao painel</Link></div></main></div>;
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -24,23 +27,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "BeautyOS · Operação do salão" },
-      { name: "description", content: "Agenda, comandas, clientes, estoque e financeiro do salão em um só lugar." },
-      { property: "og:title", content: "BeautyOS" },
-      { property: "og:description", content: "Operação completa para salões de beleza." },
+      { title: "Orkia · Operação para salões e barbearias" },
+      { name: "description", content: ORKIA_DESCRIPTION },
+      { property: "og:title", content: "Orkia" },
+      { property: "og:description", content: ORKIA_DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "theme-color", content: "#182230" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "stylesheet", href: "/tabler.min.css" },
-      { rel: "stylesheet", href: beautyCss },
+      { rel: "stylesheet", href: orkiaCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "apple-touch-icon", href: "/icon-192.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   }),
@@ -51,7 +51,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
-  return <html lang="pt-BR"><head><HeadContent /></head><body>{children}<Toaster richColors position="top-right" /><Scripts /></body></html>;
+  return <html lang="pt-BR" data-theme="salao" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /><HeadContent /></head><body>{children}<Toaster position="top-right" /><Scripts /></body></html>;
 }
 
 function AuthEvents() {
@@ -70,5 +70,5 @@ function AuthEvents() {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  return <QueryClientProvider client={queryClient}><BeautyOSProvider><AuthEvents /><Outlet /></BeautyOSProvider></QueryClientProvider>;
+  return <QueryClientProvider client={queryClient}><OrkiaProvider><AuthEvents /><Outlet /></OrkiaProvider></QueryClientProvider>;
 }

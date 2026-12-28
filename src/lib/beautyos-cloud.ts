@@ -5,7 +5,7 @@ export const DEMO_ACCOUNT_ID = "00000000-0000-0000-0000-000000000001";
 type Row = any;
 type Data = ReturnType<typeof createDemoData>;
 
-const demoUser: SessionUser = { id: "demo", name: "Marina Costa", email: "marina@beautyos.app", role: "administrador", accountId: DEMO_ACCOUNT_ID, accountName: "Studio Aurora" };
+const demoUser: SessionUser = { id: "demo", name: "Marina Costa", email: "marina@orkia.app", role: "administrador", accountId: DEMO_ACCOUNT_ID, accountName: "Studio Aurora" };
 const db = supabase as unknown as { from: (table: string) => any; rpc: (name: string, args: Record<string, unknown>) => Promise<any> };
 
 async function readRows(table: string, accountId: string): Promise<Row[]> {
@@ -51,7 +51,7 @@ function mapData(rows: {
   profiles: Row[];
 }, accountId: string, authUser: { id: string; email?: string | undefined; user_metadata?: Record<string, unknown> | undefined } | null): { data: Data; user: SessionUser } {
   const services: Service[] = rows.services.map((row) => ({ id: row.id, name: row.name, group: row.menu_group ?? "", durationMin: Number(row.duration_min), priceCents: money(row.price_cents), commissionPercent: Number(row.commission_percent ?? 0), returnDays: row.return_days == null ? undefined : Number(row.return_days), active: row.active !== false }));
-  const professionals: Professional[] = rows.professionals.map((row) => ({ id: row.id, name: row.name, nickname: row.nickname ?? row.name, phone: row.phone ?? "", color: row.column_color ?? "#206bc4", active: row.active !== false, serviceIds: rows.professionalServices.filter((link) => link.professional_id === row.id).map((link) => link.service_id) }));
+  const professionals: Professional[] = rows.professionals.map((row) => ({ id: row.id, name: row.name, nickname: row.nickname ?? row.name, phone: row.phone ?? "", color: row.column_color ?? "var(--brand)", active: row.active !== false, serviceIds: rows.professionalServices.filter((link) => link.professional_id === row.id).map((link) => link.service_id) }));
   const clients: Client[] = rows.clients.map((row) => {
     const visits = rows.orders.filter((order) => order.client_id === row.id).map((order) => dayOf(order.day)).sort();
     return { id: row.id, name: row.name, phone: row.phone ?? "", email: row.email ?? "", birthDate: row.birth_date ?? undefined, channel: row.channel ?? "nao_informado", fromOutside: Boolean(row.from_outside), incomplete: Boolean(row.incomplete), active: row.active !== false, lastVisit: visits.at(-1), notes: row.notes ?? undefined };
@@ -130,7 +130,7 @@ export async function loadCloudData(): Promise<{ data: Data; user: SessionUser; 
     const mapped = mapData({ account: accountResult.data as Row, services, professionals, professionalServices, suppliers, products, clients, packages, packageItems, orders, appointments, orderLines, payments, stockMovements, clientPackages, packageCredits, payables, chartAccounts, roles, members, profiles }, accountId, authUser ? { id: authUser.id, email: authUser.email, user_metadata: authUser.user_metadata } : null);
     return { ...mapped, accountId, authenticated: Boolean(authUser) };
   } catch (error) {
-    console.error("BeautyOS Cloud load failed", error);
+    console.error("Orkia Cloud load failed", error);
     return { data: createDemoData(), user: demoUser, accountId: DEMO_ACCOUNT_ID, authenticated: false, error: "Não foi possível carregar os dados da casa." };
   }
 }

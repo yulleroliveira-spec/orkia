@@ -1,9 +1,10 @@
+import { orkiaHead } from "@/lib/orkia-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { CouponPage } from "../../components/beautyos/misc";
 
 export const Route = createFileRoute("/cupom/$token")({
   component: RouteComponent,
-  head: () => ({ meta: [{ title: "Cupom · BeautyOS" }] }),
+  head: () => orkiaHead("Cupom · Orkia"),
 });
 
 function RouteComponent() {

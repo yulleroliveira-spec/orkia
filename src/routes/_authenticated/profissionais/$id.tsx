@@ -1,9 +1,10 @@
+import { orkiaHead } from "@/lib/orkia-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { ProfessionalDetailPage } from "../../../components/beautyos/catalog";
 
 export const Route = createFileRoute("/_authenticated/profissionais/$id")({
   component: RouteComponent,
-  head: () => ({ meta: [{ title: "Profissional · BeautyOS" }] }),
+  head: () => orkiaHead("Profissional · Orkia"),
 });
 
 function RouteComponent() {

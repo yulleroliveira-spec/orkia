@@ -22,14 +22,15 @@ use the editor.
 - **AI gateway.** Keep model calls on Lovable's gateway, and keep
   `LOVABLE_API_KEY` out of browser code.
 - **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
+  which are enabled. `get_connector_setup_url` only returns the dashboard link. When
+  a connector is enabled, calls go through the connector gateway and need
+  `LOVABLE_API_KEY`. If Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-# BeautyOS architecture
+# Orkia architecture
 
-- Keep the recreated Tabler UI in `src/components/beautyos/` and route files thin; view models and business rules belong in `src/lib/beautyos-*.ts` so the original screens stay consistent.
-- Cloud reads and writes go through `src/lib/beautyos-cloud.ts` and the shared BeautyOS provider; preserve account scoping and RLS rather than trusting client-supplied ownership.
+- Keep the Orkia UI in `src/components/beautyos/` and route files thin; view models and business rules belong in `src/lib/beautyos-*.ts` so the original screens stay consistent.
+- Cloud reads and writes go through `src/lib/beautyos-cloud.ts` and the shared Orkia provider; preserve account scoping and RLS rather than trusting client-supplied ownership.
+- The visual system uses only the `salao` and `barbeiro` theme tokens in `src/styles.css`; components must not introduce hard-coded colors.

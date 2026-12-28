@@ -181,18 +181,18 @@ export type AccessUser = {
 };
 
 export const APPOINTMENT_STATUS: Record<AppointmentStatus, { word: string; bg: string; fg: string }> = {
-  agendado: { word: "Agendado", bg: "#bfdbfe", fg: "#1e3a8a" },
-  confirmado: { word: "Confirmado", bg: "#86efac", fg: "#14532d" },
-  chegou: { word: "Chegou", bg: "#f9a8d4", fg: "#831843" },
-  em_atendimento: { word: "Em atendimento", bg: "#fdba74", fg: "#7c2d12" },
-  realizado: { word: "Realizado", bg: "#166534", fg: "#ffffff" },
-  ausente: { word: "Ausente", bg: "#dc2626", fg: "#ffffff" },
-  cancelado: { word: "Cancelado", bg: "#e5e7eb", fg: "#6b7280" },
-  bloqueado: { word: "Bloqueado", bg: "#1d4ed8", fg: "#ffffff" },
+  agendado: { word: "Agendado", bg: "var(--surface-2)", fg: "var(--ink)" },
+  confirmado: { word: "Confirmado", bg: "var(--brand-soft)", fg: "var(--brand)" },
+  chegou: { word: "Chegou", bg: "var(--accent)", fg: "var(--ink)" },
+  em_atendimento: { word: "Em atendimento", bg: "var(--warn-bg)", fg: "var(--warn)" },
+  realizado: { word: "Realizado", bg: "var(--brand)", fg: "var(--on-brand)" },
+  ausente: { word: "Ausente", bg: "var(--danger-bg)", fg: "var(--danger)" },
+  cancelado: { word: "Cancelado", bg: "var(--surface-2)", fg: "var(--muted)" },
+  bloqueado: { word: "Bloqueado", bg: "var(--side)", fg: "var(--side-ink)" },
 };
 
-export const FIT_IN = { word: "Encaixe", bg: "#6d28d9", fg: "#ffffff" };
-export const OUTSIDE = { word: "De fora", bg: "#facc15", fg: "#422006" };
+export const FIT_IN = { word: "Encaixe", bg: "var(--brand-soft)", fg: "var(--brand)" };
+export const OUTSIDE = { word: "De fora", bg: "var(--accent)", fg: "var(--ink)" };
 
 export function appointmentPaint(item: Pick<Appointment, "status" | "encaixe" | "fromOutside" | "kind">) {
   if (item.kind === "bloqueio") return APPOINTMENT_STATUS.bloqueado;
@@ -289,9 +289,9 @@ export function createDemoData() {
     { id: "c5", name: "Lucas Ferreira", phone: "11943210987", email: "lucas@exemplo.com", channel: "porta", fromOutside: true, incomplete: false, active: true, lastVisit: shiftDay(today, -1) },
   ];
   const professionals: Professional[] = [
-    { id: "p1", name: "Ana Beatriz", nickname: "Ana", phone: "11911111111", color: "#206bc4", active: true, serviceIds: ["s1", "s3", "s4", "s5"] },
-    { id: "p2", name: "Bruno Lima", nickname: "Bruno", phone: "11922222222", color: "#1f6f78", active: true, serviceIds: ["s1", "s2", "s3"] },
-    { id: "p3", name: "Carla Nunes", nickname: "Carla", phone: "11933333333", color: "#7c3aed", active: true, serviceIds: ["s4", "s5"] },
+    { id: "p1", name: "Ana Beatriz", nickname: "Ana", phone: "11911111111", color: "var(--brand)", active: true, serviceIds: ["s1", "s3", "s4", "s5"] },
+    { id: "p2", name: "Bruno Lima", nickname: "Bruno", phone: "11922222222", color: "var(--accent)", active: true, serviceIds: ["s1", "s2", "s3"] },
+    { id: "p3", name: "Carla Nunes", nickname: "Carla", phone: "11933333333", color: "var(--warn)", active: true, serviceIds: ["s4", "s5"] },
   ];
   const services: Service[] = [
     { id: "s1", name: "Corte", group: "Cabelo", durationMin: 45, priceCents: 9000, commissionPercent: 45, returnDays: 30, active: true },
@@ -345,9 +345,9 @@ export function createDemoData() {
     { id: "f4", description: "Compra de finalizadores", partyName: "Distribuidora Central", dueOn: shiftDay(today, -20), amountCents: 68000, installment: "2/2", chartName: "Estoque", paidOn: shiftDay(today, -20), method: "pix" },
   ];
   const accessUsers: AccessUser[] = [
-    { id: "u1", name: "Marina Costa", email: "marina@beautyos.app", role: "administrador", active: true },
-    { id: "u2", name: "João Recepção", email: "joao@beautyos.app", role: "balcao", active: true },
-    { id: "u3", name: "Ana Beatriz", email: "ana@beautyos.app", role: "profissional", active: true },
+    { id: "u1", name: "Marina Costa", email: "marina@orkia.app", role: "administrador", active: true },
+    { id: "u2", name: "João Recepção", email: "joao@orkia.app", role: "balcao", active: true },
+    { id: "u3", name: "Ana Beatriz", email: "ana@orkia.app", role: "profissional", active: true },
     { id: "u4", name: "Rafael Almeida", email: "rafael@exemplo.com", role: "cliente", active: true },
   ];
   return { clients, professionals, services, products, appointments, orders, packages, clientPackages, stockMovements, payables, accessUsers };

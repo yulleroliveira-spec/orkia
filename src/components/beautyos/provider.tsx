@@ -41,7 +41,7 @@ type NewService = Pick<Service, "name" | "group" | "durationMin" | "priceCents" 
 type NewProduct = Pick<Product, "name" | "brand" | "category" | "salePriceCents" | "costCents" | "minQty" | "supplierName"> & Partial<Pick<Product, "barcode" | "isSupply" | "sellsToClient">>;
 type NewPayable = Pick<Payable, "description" | "partyName" | "dueOn" | "amountCents" | "chartName">;
 
-type BeautyOSContextValue = {
+type OrkiaContextValue = {
   user: SessionUser;
   accountId: string;
   cloudReady: boolean;
@@ -75,14 +75,14 @@ type BeautyOSContextValue = {
   setAccessActive: (id: string, active: boolean) => void;
 };
 
-const BeautyOSContext = createContext<BeautyOSContextValue | null>(null);
+const OrkiaContext = createContext<OrkiaContextValue | null>(null);
 
 function nextId(prefix: string) {
   void prefix;
   return globalThis.crypto.randomUUID();
 }
 
-export function BeautyOSProvider({ children }: { children: ReactNode }) {
+export function OrkiaProvider({ children }: { children: ReactNode }) {
   const [initial] = useState(() => createDemoData());
   const queryClient = useQueryClient();
   const [accountId, setAccountId] = useState(DEMO_ACCOUNT_ID);
@@ -90,7 +90,7 @@ export function BeautyOSProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser>({
     id: "u1",
     name: "Marina Costa",
-    email: "marina@beautyos.app",
+    email: "marina@orkia.app",
     role: "administrador",
     accountId: "demo-house",
     accountName: "Studio Aurora",
@@ -129,7 +129,7 @@ export function BeautyOSProvider({ children }: { children: ReactNode }) {
 
   function persist(action: () => Promise<void>) {
     if (accountId === DEMO_ACCOUNT_ID) return;
-    void action().catch((error) => console.error("BeautyOS Cloud write failed", error));
+    void action().catch((error) => console.error("Orkia Cloud write failed", error));
   }
 
   async function signOut() {
@@ -348,7 +348,7 @@ export function BeautyOSProvider({ children }: { children: ReactNode }) {
     setAccessUsers((current) => current.map((item) => (item.id === id ? { ...item, active } : item)));
   }
 
-  const value: BeautyOSContextValue = {
+  const value: OrkiaContextValue = {
     user,
     accountId,
     cloudReady,
@@ -382,12 +382,12 @@ export function BeautyOSProvider({ children }: { children: ReactNode }) {
     setAccessActive,
   };
 
-  return <BeautyOSContext.Provider value={value}>{children}</BeautyOSContext.Provider>;
+  return <OrkiaContext.Provider value={value}>{children}</OrkiaContext.Provider>;
 }
 
-export function useBeautyOS() {
-  const value = useContext(BeautyOSContext);
-  if (!value) throw new Error("BeautyOSProvider ausente.");
+export function useOrkia() {
+  const value = useContext(OrkiaContext);
+  if (!value) throw new Error("OrkiaProvider ausente.");
   return value;
 }
 

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
-import { useBeautyOS } from "./provider";
+import { useOrkia } from "./provider";
 import { Panel } from "./shell";
 import { EmptyState, Modal, Section, SubmitButton, closeDialog } from "./ui";
 import {
@@ -34,12 +34,12 @@ function OrdersTable({ orders }: { orders: Order[] }) {
           const gap = total - paid;
           return (
             <tr key={order.id}>
-              <td>{formatDay(order.day)}</td>
+              <td className="mono">{formatDay(order.day)}</td>
               <td><strong>{order.clientName}</strong>{order.incomplete ? <div>Cadastro pendente</div> : null}</td>
               <td>{order.kind === "consumo" ? "Consumo" : "Cliente"}</td>
               <td><span className={`badge ${order.status === "fechada" ? "bg-green-lt text-green" : "bg-orange-lt text-orange"}`}>{order.status === "fechada" ? "Fechada" : "Aberta"}</span></td>
-              <td>{formatReais(total)}</td>
-              <td>{formatReais(paid)}</td>
+              <td className="mono">{formatReais(total)}</td>
+              <td className="mono">{formatReais(paid)}</td>
               <td>{gap > 0 ? formatReais(gap) : gap < 0 ? `crédito ${formatReais(-gap)}` : "—"}</td>
               <td><Link to="/comandas/$id" params={{ id: order.id }}>Abrir</Link></td>
             </tr>
@@ -51,7 +51,7 @@ function OrdersTable({ orders }: { orders: Order[] }) {
 }
 
 export function OrdersPage({ view, day = todayIso() }: { view: "dia" | "abertas" | "historico"; day?: string | undefined }) {
-  const { clients, orders, openOrder } = useBeautyOS();
+  const { clients, orders, openOrder } = useOrkia();
   const rows = orders.filter((order) => {
     if (view === "dia") return order.day === day;
     if (view === "abertas") return order.status === "aberta";
@@ -67,7 +67,7 @@ export function OrdersPage({ view, day = todayIso() }: { view: "dia" | "abertas"
           {view === "dia" ? (
             <>
               <Link className="btn btn-outline" to="/comandas" search={{ lista: "dia", dia: shiftDay(day, -1) }}>←</Link>
-              <span className="day-label">{formatDay(day)}</span>
+              <span className="day-label mono">{formatDay(day)}</span>
               <Link className="btn btn-outline" to="/comandas" search={{ lista: "dia", dia: shiftDay(day, 1) }}>→</Link>
               <Link className="btn btn-outline" to="/agenda" search={{ dia: day }}>Agenda</Link>
               <Modal label="Nova comanda" title="Abrir comanda do dia" tone="blue">
@@ -104,7 +104,7 @@ export function OrdersPage({ view, day = todayIso() }: { view: "dia" | "abertas"
 }
 
 export function OrderDetailPage({ id }: { id: string }) {
-  const { orders, services, products, professionals, addOrderLine, addPayment, closeOrder, reopenOrder } = useBeautyOS();
+  const { orders, services, products, professionals, addOrderLine, addPayment, closeOrder, reopenOrder } = useOrkia();
   const order = orders.find((item) => item.id === id);
   if (!order) {
     return <Panel title="Comanda"><div className="alert alert-warning">Comanda não encontrada. <Link to="/comandas" search={{ lista: "dia" }}>Voltar para a lista</Link></div></Panel>;
@@ -203,14 +203,14 @@ export function OrderDetailPage({ id }: { id: string }) {
           {order.lines.length === 0 ? <EmptyState>Nenhum item ainda.</EmptyState> : (
             <table>
               <thead><tr><th>Item</th><th>Tipo</th><th>Profissional</th><th>Qtd</th><th>Valor</th><th>Agenda</th></tr></thead>
-              <tbody>{order.lines.map((line) => <tr key={line.id}><td>{line.name}</td><td>{line.kind}</td><td>{line.professionalName ?? "—"}</td><td>{line.qty}</td><td>{formatReais(line.unitCents * line.qty)}</td><td>{line.kind === "servico" ? (line.appointmentId ? "ligado" : "falta horário") : "—"}</td></tr>)}</tbody>
+              <tbody>{order.lines.map((line) => <tr key={line.id}><td>{line.name}</td><td>{line.kind}</td><td>{line.professionalName ?? "—"}</td><td>{line.qty}</td><td className="mono">{formatReais(line.unitCents * line.qty)}</td><td>{line.kind === "servico" ? (line.appointmentId ? "ligado" : "falta horário") : "—"}</td></tr>)}</tbody>
             </table>
           )}
         </Section>
 
         <Section title="Pagamentos" meta={formatReais(paid)}>
           {order.payments.length === 0 ? <EmptyState>Nenhum pagamento lançado.</EmptyState> : null}
-          {order.payments.map((payment) => <div className="queue-row" key={payment.id}><strong>{paymentMethodLabel(payment.method)}</strong><span>{formatReais(payment.amountCents)}</span>{payment.feeCents > 0 ? <span>taxa {formatReais(payment.feeCents)}</span> : null}</div>)}
+          {order.payments.map((payment) => <div className="queue-row" key={payment.id}><strong>{paymentMethodLabel(payment.method)}</strong><span className="mono">{formatReais(payment.amountCents)}</span>{payment.feeCents > 0 ? <span>taxa {formatReais(payment.feeCents)}</span> : null}</div>)}
         </Section>
       </div>
     </Panel>
@@ -218,7 +218,7 @@ export function OrderDetailPage({ id }: { id: string }) {
 }
 
 export function CashPage() {
-  const { orders } = useBeautyOS();
+  const { orders } = useOrkia();
   const today = todayIso();
   const payments = orders.filter((order) => order.day === today).flatMap((order) => order.payments.map((payment) => ({ ...payment, order })));
   const total = payments.reduce((sum, payment) => sum + payment.amountCents, 0);
@@ -227,16 +227,16 @@ export function CashPage() {
   return (
     <Panel title="Caixa">
       <div className="desk">
-        <div className="desk-bar"><span className="day-label">{formatDay(today)}</span><span className="badge bg-green-lt text-green">Recebido {formatReais(total)}</span><span className="badge bg-secondary-lt">Taxas {formatReais(fees)}</span></div>
+        <div className="desk-bar"><span className="day-label mono">{formatDay(today)}</span><span className="badge bg-green-lt text-green">Recebido {formatReais(total)}</span><span className="badge bg-secondary-lt">Taxas {formatReais(fees)}</span></div>
         <div className="row row-deck row-cards mb-3">
           {methods.map((method) => {
             const amount = payments.filter((payment) => payment.method === method).reduce((sum, payment) => sum + payment.amountCents, 0);
-            return <div className="col-sm-6 col-lg" key={method}><div className="card"><div className="card-body"><div className="subheader">{paymentMethodLabel(method)}</div><div className="h2 mb-0">{formatReais(amount)}</div></div></div></div>;
+            return <div className="col-sm-6 col-lg" key={method}><div className="card lift"><div className="card-body"><div className="subheader">{paymentMethodLabel(method)}</div><div className="h2 mb-0">{formatReais(amount)}</div></div></div></div>;
           })}
         </div>
         <Section title="Movimentos do dia" meta={`${payments.length} lançamentos`}>
           {payments.length === 0 ? <EmptyState>Nenhum recebimento hoje.</EmptyState> : null}
-          {payments.map((payment) => <div className="queue-row" key={payment.id}><Link to="/comandas/$id" params={{ id: payment.order.id }}>{payment.order.clientName}</Link><span>{paymentMethodLabel(payment.method)}</span><strong>{formatReais(payment.amountCents)}</strong></div>)}
+          {payments.map((payment) => <div className="queue-row" key={payment.id}><Link to="/comandas/$id" params={{ id: payment.order.id }}>{payment.order.clientName}</Link><span>{paymentMethodLabel(payment.method)}</span><strong className="mono">{formatReais(payment.amountCents)}</strong></div>)}
         </Section>
       </div>
     </Panel>
@@ -244,7 +244,7 @@ export function CashPage() {
 }
 
 export function CommissionPage() {
-  const { orders, professionals, services } = useBeautyOS();
+  const { orders, professionals, services } = useOrkia();
   const rows = professionals.map((professional) => {
     const lines = orders.flatMap((order) => order.lines.filter((line) => line.professionalId === professional.id));
     const base = lines.reduce((sum, line) => sum + line.unitCents * line.qty, 0);
@@ -257,10 +257,10 @@ export function CommissionPage() {
   return (
     <Panel title="Comissão">
       <div className="desk">
-        <div className="desk-bar"><span className="day-label">{formatDay(todayIso())}</span><span className="badge bg-secondary-lt">Extrato por profissional</span></div>
+        <div className="desk-bar"><span className="day-label mono">{formatDay(todayIso())}</span><span className="badge bg-secondary-lt">Extrato por profissional</span></div>
         <div className="queue" style={{ overflowX: "auto" }}>
           <table><thead><tr><th>Profissional</th><th>Linhas</th><th>Base</th><th>Comissão</th><th>Líquido</th></tr></thead><tbody>
-            {rows.map((row) => <tr key={row.professional.id}><td><strong>{row.professional.name}</strong></td><td>{row.qty}</td><td>{formatReais(row.base)}</td><td>{formatReais(row.commission)}</td><td>{formatReais(row.commission)}</td></tr>)}
+            {rows.map((row) => <tr key={row.professional.id}><td><strong>{row.professional.name}</strong></td><td>{row.qty}</td><td className="mono">{formatReais(row.base)}</td><td className="mono">{formatReais(row.commission)}</td><td className="mono">{formatReais(row.commission)}</td></tr>)}
           </tbody></table>
         </div>
         <p className="desk-hint">A comissão usa o valor da linha e o percentual do serviço. Venda de pacote e consumo interno seguem regras próprias.</p>
@@ -270,7 +270,7 @@ export function CommissionPage() {
 }
 
 export function WaitlistPage() {
-  const { clients, services } = useBeautyOS();
+  const { clients, services } = useOrkia();
   const [entries, setEntries] = useState([{ id: "w1", client: "Diego Martins", service: "Corte + Barba", day: todayIso(), note: "prefere depois das 16h" }]);
   return (
     <Panel title="Lista de espera">
@@ -288,7 +288,7 @@ export function WaitlistPage() {
           <span className="badge bg-secondary-lt">{entries.length} na fila</span>
         </div>
         <Section title="Fila da IA" meta="cancela sozinha depois da data">
-          {entries.map((entry) => <div className="queue-row" key={entry.id}><strong>{entry.client}</strong><span>{entry.service}</span><span>{formatDay(entry.day)}</span><span>{entry.note}</span><button type="button" className="btn btn-outline" onClick={() => setEntries((current) => current.filter((item) => item.id !== entry.id))}>Sair da espera</button></div>)}
+          {entries.map((entry) => <div className="queue-row" key={entry.id}><strong>{entry.client}</strong><span>{entry.service}</span><span className="mono">{formatDay(entry.day)}</span><span>{entry.note}</span><button type="button" className="btn btn-outline" onClick={() => setEntries((current) => current.filter((item) => item.id !== entry.id))}>Sair da espera</button></div>)}
         </Section>
       </div>
     </Panel>
@@ -296,16 +296,16 @@ export function WaitlistPage() {
 }
 
 export function RemindersPage() {
-  const { appointments } = useBeautyOS();
+  const { appointments } = useOrkia();
   const tomorrow = shiftDay(todayIso(), 1);
   const rows = appointments.filter((item) => item.day >= todayIso() && item.kind === "horario" && item.status !== "cancelado");
   return (
     <Panel title="Lembretes">
       <div className="desk">
-        <div className="desk-bar"><span className="day-label">Próximos horários</span><span className="badge bg-secondary-lt">{rows.length}</span></div>
+        <div className="desk-bar"><span className="day-label mono">Próximos horários</span><span className="badge bg-secondary-lt">{rows.length}</span></div>
         <Section title="Confirmações e lembretes" meta={`próximo dia ${formatDay(tomorrow)}`}>
           {rows.length === 0 ? <EmptyState>Nenhum lembrete pendente.</EmptyState> : null}
-          {rows.map((item) => <div className="queue-row" key={item.id}><strong>{formatDay(item.day)} · {item.start}</strong><span>{item.clientName}</span><span>{formatPhone(item.phone)}</span><span>{item.serviceName}</span><button type="button" className="btn btn-outline" onClick={() => toast.success("Lembrete marcado como enviado.")}>Marcar enviado</button></div>)}
+          {rows.map((item) => <div className="queue-row" key={item.id}><strong className="mono">{formatDay(item.day)} · {item.start}</strong><span>{item.clientName}</span><span className="mono">{formatPhone(item.phone)}</span><span>{item.serviceName}</span><button type="button" className="btn btn-outline" onClick={() => toast.success("Lembrete marcado como enviado.")}>Marcar enviado</button></div>)}
         </Section>
       </div>
     </Panel>

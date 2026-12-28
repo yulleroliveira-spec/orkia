@@ -1,9 +1,8 @@
-# BeautyOS migration
+# Orkia redesign
 
-- [x] Recreate the Tabler-style application shell, dashboard, catalog, operations, finance and report screens.
-- [x] Apply the Cloud schema, account/role access rules, demo records, health endpoint and verified webhook route.
-- [ ] Import the existing application records from per-table CSV or JSON exports.
-- [ ] Import existing users with original IDs and email addresses, then verify first-login email confirmation and password setup.
-- [ ] Configure the preserved Evolution, AI/OCR and NFC-e credentials and verify their live integrations.
-- [ ] Verify authenticated CRUD and all four role boundaries with real accounts.
-- [ ] Complete recurring payable generation and the production callback cutover.
+- [x] Preserve the existing product routes, business flows and fictitious demo data.
+- [x] Replace the visible BeautyOS brand with Orkia.
+- [x] Add the exact salão and barbeiro theme tokens, typography and reduced-motion behavior.
+- [x] Replace the Tabler shell with the Orkia visual system and add role-specific menus.
+- [x] Verify the production build, business-rule tests and role-menu tests.
+- [x] Check the running app in both themes, including mobile navigation and contrast.

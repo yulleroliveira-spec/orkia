@@ -1,9 +1,10 @@
+import { orkiaHead } from "@/lib/orkia-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { PackageDetailPage } from "../../../components/beautyos/catalog";
 
 export const Route = createFileRoute("/_authenticated/pacotes/$id")({
   component: RouteComponent,
-  head: () => ({ meta: [{ title: "Pacote · BeautyOS" }] }),
+  head: () => orkiaHead("Pacote · Orkia"),
 });
 
 function RouteComponent() {
