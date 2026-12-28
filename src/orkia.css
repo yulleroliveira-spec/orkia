@@ -1064,6 +1064,90 @@ dialog.bos-dialog[open] { animation: orkia-rise 0.2s ease; }
   .countup-reduced { display: inline; }
 }
 
+
+/* Acabamentos: somente transform, opacity e stroke-dashoffset. */
+.orkia-mark-symbol.is-drawing .orkia-mark-arc {
+  stroke-dasharray: 44;
+  stroke-dashoffset: 44;
+  animation: orkia-mark-draw .9s cubic-bezier(.4,0,.2,1) .15s both;
+}
+.orkia-mark-symbol.is-drawing .orkia-mark-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: orkia-mark-pop .35s ease-out 1s both;
+}
+@keyframes orkia-mark-draw { to { stroke-dashoffset: 0; } }
+@keyframes orkia-mark-pop { from { transform: scale(0); } to { transform: scale(1); } }
+.home-alert.glow { position: relative; }
+.home-alert.glow::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 6px var(--danger);
+  opacity: 0;
+  pointer-events: none;
+  animation: orkia-alert-glow 1.5s ease-out 1.4s 1;
+}
+@keyframes orkia-alert-glow { from { opacity: .4; transform: scale(1); } to { opacity: 0; transform: scale(1.05); } }
+html[data-theme='salao'] .sheen { position: relative; overflow: hidden; }
+html[data-theme='salao'] .sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--on-brand) 35%, transparent), transparent);
+  transform: translateX(-150%);
+  pointer-events: none;
+}
+html[data-theme='salao'] .sheen:hover::after { transform: translateX(320%); transition: transform .8s ease; }
+.pole { position: relative; display: inline-grid; place-items: center; flex: 0 0 auto; }
+html[data-theme='barbeiro'] .pole::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--danger) 0 14deg, transparent 14deg 40deg);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), var(--ink) calc(100% - 1.5px));
+  animation: orkia-pole-spin 8s linear infinite;
+}
+@keyframes orkia-pole-spin { to { transform: rotate(1turn); } }
+@media (max-width: 899.98px) {
+  .mobile-nav { padding-right: 0; padding-left: 0; isolation: isolate; }
+  .mobile-nav-pill {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    z-index: 0;
+    display: block;
+    width: 20%;
+    height: 30px;
+    background: var(--nav-active-bg);
+    border-radius: 999px;
+    transform: translateX(0);
+    transition: transform .35s cubic-bezier(.3,.7,.2,1);
+    pointer-events: none;
+  }
+  .mobile-nav[data-active-index="1"] .mobile-nav-pill { transform: translateX(100%); }
+  .mobile-nav[data-active-index="2"] .mobile-nav-pill { transform: translateX(200%); }
+  .mobile-nav[data-active-index="3"] .mobile-nav-pill { transform: translateX(300%); }
+  .mobile-nav[data-active-index="4"] .mobile-nav-pill { transform: translateX(400%); }
+  .mobile-nav > a, .mobile-more { position: relative; z-index: 1; }
+  .mobile-nav > a, .mobile-more-trigger { transition: color .25s ease; }
+  .mobile-nav > a.active .mobile-nav-icon, .mobile-more-trigger.active .mobile-nav-icon { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orkia-mark-symbol.is-drawing .orkia-mark-arc { animation: none; stroke-dashoffset: 0; }
+  .orkia-mark-symbol.is-drawing .orkia-mark-dot { animation: none; transform: scale(1); }
+  .home-alert.glow::after { animation: none; opacity: 0; }
+  html[data-theme='salao'] .sheen::after { display: none; }
+  html[data-theme='barbeiro'] .pole::before { animation: none; }
+  .mobile-nav-pill, .mobile-nav > a, .mobile-more-trigger { transition: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;

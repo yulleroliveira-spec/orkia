@@ -67,7 +67,7 @@ export function DashboardPage() {
           </div>
           <div className="home-header-actions">
             {user.role === "administrador" ? <div className="home-rules home-rules-desktop"><Modal label="Regras da casa" title="Regras da casa" tone="navy">{rulesForm}</Modal></div> : null}
-            <Link className="btn btn-primary home-new" to="/agenda"><Plus size={18} strokeWidth={2} aria-hidden="true" />Novo horário</Link>
+            <Link className="btn btn-primary home-new sheen" to="/agenda"><Plus size={18} strokeWidth={2} aria-hidden="true" />Novo horário</Link>
           </div>
         </header>
 
@@ -85,7 +85,7 @@ export function DashboardPage() {
           <AlertCard count={lateReceivables.length} total={lateDueTotal} loading={loading} />
         </section>
 
-        <Link className="btn btn-primary home-new home-new-mobile" to="/agenda"><Plus size={18} strokeWidth={2} aria-hidden="true" />Novo horário</Link>
+        <Link className="btn btn-primary home-new sheen home-new-mobile" to="/agenda"><Plus size={18} strokeWidth={2} aria-hidden="true" />Novo horário</Link>
 
         <div className="home-main-grid">
           <div className="home-left-column">

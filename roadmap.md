@@ -1,6 +1,6 @@
-# Orkia Início redesign
+# Orkia finishing effects
 
-- [x] Map the existing Início variables and confirm the missing late-order filter.
-- [x] Build the new Início layout with the existing dashboard data only.
-- [x] Add accessible count-up, loading, empty-agenda and receivable-row visuals.
-- [x] Verify typecheck, tests, 390px/1440px layouts, both themes and zero/several appointments.
+- [x] Preserve the existing visual components and restrict the work to CSS and JSX/className changes.
+- [x] Add the first-page Orkia mark drawing and one-shot alert glow.
+- [x] Add the salão sheen, barbeiro pole and single sliding mobile pill.
+- [x] Verify typecheck, tests, both themes, 390px/1440px and reduced motion.

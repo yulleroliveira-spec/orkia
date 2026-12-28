@@ -79,9 +79,12 @@ export function MobileNav({ groups, pathname }: { groups: ReturnType<typeof navi
   const moreItems = items.filter((item) => !primaryPaths.has(item.to));
   const isActive = (to: string) => pathname === to || (to !== "/inicio" && pathname.startsWith(`${to}/`));
   const moreActive = moreItems.some((item) => isActive(item.to));
+  const activePrimaryIndex = primaryItems.findIndex((item) => isActive(item.to));
+  const activeIndex = activePrimaryIndex >= 0 ? activePrimaryIndex : moreActive ? primaryItems.length : 0;
 
   return (
-    <nav className="mobile-nav" aria-label="Atalhos principais">
+    <nav className="mobile-nav" aria-label="Atalhos principais" data-active-index={activeIndex}>
+      <span className="mobile-nav-pill" aria-hidden="true" />
       {primaryItems.map((item) => {
         const active = isActive(item.to);
         return (
