@@ -1,0 +1,12 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { SupplierDetailPage } from "../../../components/beautyos/inventory";
+
+export const Route = createFileRoute("/_authenticated/fornecedores/$id")({
+  component: RouteComponent,
+  head: () => ({ meta: [{ title: "Fornecedor · BeautyOS" }] }),
+});
+
+function RouteComponent() {
+  const { id } = Route.useParams();
+  return <SupplierDetailPage id={id} />;
+}

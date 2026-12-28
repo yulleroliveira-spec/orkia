@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+# BeautyOS architecture
+
+- Keep the recreated Tabler UI in `src/components/beautyos/` and route files thin; view models and business rules belong in `src/lib/beautyos-*.ts` so the original screens stay consistent.
+- Cloud reads and writes go through `src/lib/beautyos-cloud.ts` and the shared BeautyOS provider; preserve account scoping and RLS rather than trusting client-supplied ownership.

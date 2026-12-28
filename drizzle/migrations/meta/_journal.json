@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798471531938,
+      "tag": "0000_beautyos_cloud_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798471634100,
+      "tag": "0001_beautyos_cloud_house_setup_and_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798471821484,
+      "tag": "0002_beautyos_duplicate_index_cleanup",
+      "breakpoints": true
+    }
+  ]
+}

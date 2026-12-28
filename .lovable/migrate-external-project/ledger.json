@@ -1,0 +1,190 @@
+{
+  "source": {
+    "kind": "code archive",
+    "file": "beautyos-lovable-import.zip",
+    "project": "BeautyOS",
+    "stack": "Next.js 15 App Router, React 19, TypeScript, Postgres, Tabler",
+    "source_commit": "e526d4b",
+    "inspected_files": 172,
+    "source_lines_approx": 20767,
+    "record_exports": false,
+    "user_exports": false
+  },
+  "capabilities": [
+    {
+      "capability": "Application shell, responsive navigation and all source routes",
+      "source": "app/**/page.tsx; src/ui/panel-frame.tsx",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Routes, shared shell, protected navigation and public demo verified in the browser."
+    },
+    {
+      "capability": "Visual system, Roboto typography, status colors and PWA metadata",
+      "source": "app/globals.css; app/layout.tsx; public/manifest.webmanifest; public/icon-192.png",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Tabler styling, Roboto, status colors and public PWA assets are active; visual screenshot checked."
+    },
+    {
+      "capability": "Operational home dashboard and alerts",
+      "source": "app/inicio/page.tsx; src/desk/queries.ts",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Cloud-backed dashboard, queues and house rules checked in Chromium."
+    },
+    {
+      "capability": "Agenda, appointments, availability, blocks, walk-ins and waitlist",
+      "source": "app/agenda; app/espera; src/desk; src/ui/agenda-desk.tsx; src/ui/book-form.tsx",
+      "outcome": "migrate",
+      "status": "implemented",
+      "next_action": "Scheduling board and local/Cloud appointment writes are connected; authenticated CRUD still needs a real-account check."
+    },
+    {
+      "capability": "Orders, split payments, cash movements and internal consumption",
+      "source": "app/comandas; app/caixa; src/desk/actions.ts; src/desk/settle.ts",
+      "outcome": "migrate",
+      "status": "implemented",
+      "next_action": "Order, payment and close/reopen actions are connected to Cloud; authenticated CRUD still needs a real-account check."
+    },
+    {
+      "capability": "Commissions, card-fee sharing and professional statements",
+      "source": "app/comissao; src/desk/pricing.ts; src/desk/card-fee.ts",
+      "outcome": "migrate",
+      "status": "implemented",
+      "next_action": "Commission rules and statement screens are recreated; card-provider settlement still needs live verification."
+    },
+    {
+      "capability": "Clients, birthdays, return tracking, referrals and visit notes",
+      "source": "app/clientes; app/aniversariantes; app/volta; src/catalog/client-actions.ts",
+      "outcome": "migrate",
+      "status": "implemented",
+      "next_action": "Client screens and Cloud client writes are connected; visit-note CRUD needs a real-account check."
+    },
+    {
+      "capability": "Services, professionals, working hours and per-professional pricing",
+      "source": "app/servicos; app/profissionais; src/catalog/service-actions.ts; src/catalog/professional-actions.ts",
+      "outcome": "migrate",
+      "status": "implemented",
+      "next_action": "Catalog screens and Cloud service/professional reads are connected; per-professional price editing remains to verify."
+    },
+    {
+      "capability": "Packages, sold packages, credits, pardons and package reports",
+      "source": "app/pacotes; src/catalog/package-actions.ts",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Package screens and seeded credits are recreated; selling, using and pardoning credits need completion and verification."
+    },
+    {
+      "capability": "Products, stock movements, suppliers, purchases and NFC-e import",
+      "source": "app/produtos; app/fornecedores; src/catalog/product-actions.ts; src/catalog/invoice.ts; src/catalog/nfce-lookup.ts",
+      "outcome": "migrate",
+      "status": "implemented",
+      "next_action": "Stock and product Cloud writes are connected; NFC-e provider remains pending credentials."
+    },
+    {
+      "capability": "Finance: payables, receivables, banks, cards, chart of accounts, recurrence and cash flow",
+      "source": "app/financeiro; src/finance",
+      "outcome": "migrate",
+      "status": "implemented",
+      "next_action": "Finance screens and payable writes are connected; recurrence remains a separate pending task."
+    },
+    {
+      "capability": "Reports and charts",
+      "source": "app/relatorios; src/ui/report-charts.tsx; src/desk/reports.ts",
+      "outcome": "migrate",
+      "status": "implemented",
+      "next_action": "Report routes and data-backed summaries are recreated; chart/provider behavior needs final review."
+    },
+    {
+      "capability": "Role-based access for administrator, front desk, professional and client",
+      "source": "src/auth; src/catalog/access.ts; src/ui/panel-frame.tsx",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Cloud RLS, role helpers and route guard are in place; verify each role with real accounts."
+    },
+    {
+      "capability": "Postgres application schema",
+      "source": "src/db/client.ts ensureSchema",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "48 Cloud tables, grants, RLS, house setup and relationship indexes applied; demo counts queried."
+    },
+    {
+      "capability": "Existing application records",
+      "source": "No record export in archive",
+      "outcome": "migrate",
+      "status": "pending_export",
+      "next_action": "Request per-table CSV or JSON exports after preview."
+    },
+    {
+      "capability": "Existing user identities and original user IDs",
+      "source": "No user export in archive",
+      "outcome": "migrate",
+      "status": "pending_export",
+      "next_action": "Request users with email addresses and original IDs; preserve a server-controlled legacy ID mapping."
+    },
+    {
+      "capability": "First-login email verification and password setup for imported users",
+      "source": "Custom password/session auth in src/auth",
+      "outcome": "migrate",
+      "status": "blocked_by_user_export",
+      "next_action": "Implement and verify after the user export is supplied; old passwords and sessions do not carry over."
+    },
+    {
+      "capability": "WhatsApp Evolution connection, conversations and outbound messages",
+      "source": "src/agent/evolution; app/agente; app/api/agent/whatsapp",
+      "outcome": "preserve",
+      "status": "pending_credentials",
+      "next_action": "Preserve the Evolution provider and request EVOLUTION_URL and EVOLUTION_API_KEY securely before live verification."
+    },
+    {
+      "capability": "Public Evolution webhook with token/signature authorization",
+      "source": "app/api/agent/webhook/route.ts; src/agent/evolution/inbound.ts",
+      "outcome": "preserve",
+      "status": "pending_credentials",
+      "next_action": "Public verified webhook route is implemented; configure the preserved secret and verify live Evolution delivery."
+    },
+    {
+      "capability": "OpenAI-compatible agent and receipt OCR",
+      "source": "src/agent/runtime.ts; src/catalog/invoice.ts",
+      "outcome": "preserve",
+      "status": "pending_credentials",
+      "next_action": "Preserve the OpenAI-compatible provider and request its key securely before live verification."
+    },
+    {
+      "capability": "NFC-e lookup proxy",
+      "source": "src/catalog/nfce-lookup.ts",
+      "outcome": "preserve",
+      "status": "pending_credentials",
+      "next_action": "Preserve NFCE_LOOKUP_URL and optional NFCE_LOOKUP_TOKEN."
+    },
+    {
+      "capability": "Health endpoint",
+      "source": "app/health/route.ts",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Public health route returned a successful response in Chromium."
+    },
+    {
+      "capability": "Recurring payable generation",
+      "source": "src/finance/recurrence.ts",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Recreate scheduled recurrence without relying on an in-process timer."
+    },
+    {
+      "capability": "Production cutover and external callback URLs",
+      "source": "EasyPanel production; Evolution and NFC-e callbacks",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Document replacement callback URLs after implementation; do not cut over production automatically."
+    },
+    {
+      "capability": "Build, runtime, business-flow and security verification",
+      "source": "Migration requirements",
+      "outcome": "verify",
+      "status": "in_progress",
+      "next_action": "Build, six tests, demo browser flow and public endpoints pass; authenticated CRUD and role isolation remain unverified."
+    }
+  ]
+}

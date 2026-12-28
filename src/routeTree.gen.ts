@@ -10,33 +10,771 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as HealthRouteImport } from './routes/health'
+import { Route as AuthenticatedAcessoRouteImport } from './routes/_authenticated/acesso'
+import { Route as AuthenticatedAgendaRouteImport } from './routes/_authenticated/agenda'
+import { Route as AuthenticatedAniversariantesRouteImport } from './routes/_authenticated/aniversariantes'
+import { Route as AuthenticatedCaixaRouteImport } from './routes/_authenticated/caixa'
+import { Route as AuthenticatedComissaoRouteImport } from './routes/_authenticated/comissao'
+import { Route as AuthenticatedEsperaRouteImport } from './routes/_authenticated/espera'
+import { Route as AuthenticatedInicioRouteImport } from './routes/_authenticated/inicio'
+import { Route as AuthenticatedLembretesRouteImport } from './routes/_authenticated/lembretes'
+import { Route as AuthenticatedLogsRouteImport } from './routes/_authenticated/logs'
+import { Route as AuthenticatedMeuRouteImport } from './routes/_authenticated/meu'
+import { Route as AuthenticatedVoltaRouteImport } from './routes/_authenticated/volta'
+import { Route as CupomTokenRouteImport } from './routes/cupom/$token'
+import { Route as AuthenticatedAgenteIndexRouteImport } from './routes/_authenticated/agente/index'
+import { Route as AuthenticatedAgenteConfigRouteImport } from './routes/_authenticated/agente/config'
+import { Route as AuthenticatedClientesIndexRouteImport } from './routes/_authenticated/clientes/index'
+import { Route as AuthenticatedClientesIdRouteImport } from './routes/_authenticated/clientes/$id'
+import { Route as AuthenticatedClientesOrigemRouteImport } from './routes/_authenticated/clientes/origem'
+import { Route as AuthenticatedComandasIndexRouteImport } from './routes/_authenticated/comandas/index'
+import { Route as AuthenticatedComandasIdRouteImport } from './routes/_authenticated/comandas/$id'
+import { Route as AuthenticatedFinanceiroIndexRouteImport } from './routes/_authenticated/financeiro/index'
+import { Route as AuthenticatedFinanceiroBancosRouteImport } from './routes/_authenticated/financeiro/bancos'
+import { Route as AuthenticatedFinanceiroCartoesRouteImport } from './routes/_authenticated/financeiro/cartoes'
+import { Route as AuthenticatedFinanceiroFluxoRouteImport } from './routes/_authenticated/financeiro/fluxo'
+import { Route as AuthenticatedFinanceiroPlanoRouteImport } from './routes/_authenticated/financeiro/plano'
+import { Route as AuthenticatedFinanceiroReceberRouteImport } from './routes/_authenticated/financeiro/receber'
+import { Route as AuthenticatedFornecedoresIndexRouteImport } from './routes/_authenticated/fornecedores/index'
+import { Route as AuthenticatedFornecedoresIdRouteImport } from './routes/_authenticated/fornecedores/$id'
+import { Route as AuthenticatedPacotesIndexRouteImport } from './routes/_authenticated/pacotes/index'
+import { Route as AuthenticatedPacotesIdRouteImport } from './routes/_authenticated/pacotes/$id'
+import { Route as AuthenticatedPacotesRelatorioRouteImport } from './routes/_authenticated/pacotes/relatorio'
+import { Route as AuthenticatedProdutosIndexRouteImport } from './routes/_authenticated/produtos/index'
+import { Route as AuthenticatedProdutosIdRouteImport } from './routes/_authenticated/produtos/$id'
+import { Route as AuthenticatedProdutosMovimentosRouteImport } from './routes/_authenticated/produtos/movimentos'
+import { Route as AuthenticatedProfissionaisIndexRouteImport } from './routes/_authenticated/profissionais/index'
+import { Route as AuthenticatedProfissionaisIdRouteImport } from './routes/_authenticated/profissionais/$id'
+import { Route as AuthenticatedRelatoriosIndexRouteImport } from './routes/_authenticated/relatorios/index'
+import { Route as AuthenticatedRelatoriosAgendaRouteImport } from './routes/_authenticated/relatorios/agenda'
+import { Route as AuthenticatedRelatoriosAlertasRouteImport } from './routes/_authenticated/relatorios/alertas'
+import { Route as AuthenticatedRelatoriosClientesRouteImport } from './routes/_authenticated/relatorios/clientes'
+import { Route as AuthenticatedRelatoriosComandasRouteImport } from './routes/_authenticated/relatorios/comandas'
+import { Route as AuthenticatedRelatoriosComprasRouteImport } from './routes/_authenticated/relatorios/compras'
+import { Route as AuthenticatedRelatoriosEstoqueRouteImport } from './routes/_authenticated/relatorios/estoque'
+import { Route as AuthenticatedRelatoriosExtrasRouteImport } from './routes/_authenticated/relatorios/extras'
+import { Route as AuthenticatedRelatoriosFinanceiroRouteImport } from './routes/_authenticated/relatorios/financeiro'
+import { Route as AuthenticatedServicosIndexRouteImport } from './routes/_authenticated/servicos/index'
+import { Route as AuthenticatedServicosIdRouteImport } from './routes/_authenticated/servicos/$id'
+import { Route as AuthenticatedServicosPeriodoRouteImport } from './routes/_authenticated/servicos/periodo'
+import { Route as ApiAgentWebhookRouteImport } from './routes/api/agent/webhook'
+import { Route as ApiAgentWhatsappRouteImport } from './routes/api/agent/whatsapp'
+import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
+import { Route as AuthenticatedPacotesVendidosIndexRouteImport } from './routes/_authenticated/pacotes/vendidos/index'
+import { Route as AuthenticatedPacotesVendidosIdRouteImport } from './routes/_authenticated/pacotes/vendidos/$id'
+import { Route as AuthenticatedProdutosCompraIndexRouteImport } from './routes/_authenticated/produtos/compra/index'
+import { Route as AuthenticatedProdutosCompraIdRouteImport } from './routes/_authenticated/produtos/compra/$id'
+import { Route as ApiPublicAgentWebhookRouteImport } from './routes/api/public/agent/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntrarRoute = EntrarRouteImport.update({
+  id: '/entrar',
+  path: '/entrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HealthRoute = HealthRouteImport.update({
+  id: '/health',
+  path: '/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAcessoRoute = AuthenticatedAcessoRouteImport.update({
+  id: '/acesso',
+  path: '/acesso',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAgendaRoute = AuthenticatedAgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAniversariantesRoute =
+  AuthenticatedAniversariantesRouteImport.update({
+    id: '/aniversariantes',
+    path: '/aniversariantes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCaixaRoute = AuthenticatedCaixaRouteImport.update({
+  id: '/caixa',
+  path: '/caixa',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedComissaoRoute = AuthenticatedComissaoRouteImport.update({
+  id: '/comissao',
+  path: '/comissao',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedEsperaRoute = AuthenticatedEsperaRouteImport.update({
+  id: '/espera',
+  path: '/espera',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedInicioRoute = AuthenticatedInicioRouteImport.update({
+  id: '/inicio',
+  path: '/inicio',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedLembretesRoute = AuthenticatedLembretesRouteImport.update({
+  id: '/lembretes',
+  path: '/lembretes',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedLogsRoute = AuthenticatedLogsRouteImport.update({
+  id: '/logs',
+  path: '/logs',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMeuRoute = AuthenticatedMeuRouteImport.update({
+  id: '/meu',
+  path: '/meu',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedVoltaRoute = AuthenticatedVoltaRouteImport.update({
+  id: '/volta',
+  path: '/volta',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const CupomTokenRoute = CupomTokenRouteImport.update({
+  id: '/cupom/$token',
+  path: '/cupom/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAgenteIndexRoute =
+  AuthenticatedAgenteIndexRouteImport.update({
+    id: '/agente/',
+    path: '/agente/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAgenteConfigRoute =
+  AuthenticatedAgenteConfigRouteImport.update({
+    id: '/agente/config',
+    path: '/agente/config',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedClientesIndexRoute =
+  AuthenticatedClientesIndexRouteImport.update({
+    id: '/clientes/',
+    path: '/clientes/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedClientesIdRoute = AuthenticatedClientesIdRouteImport.update({
+  id: '/clientes/$id',
+  path: '/clientes/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedClientesOrigemRoute =
+  AuthenticatedClientesOrigemRouteImport.update({
+    id: '/clientes/origem',
+    path: '/clientes/origem',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedComandasIndexRoute =
+  AuthenticatedComandasIndexRouteImport.update({
+    id: '/comandas/',
+    path: '/comandas/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedComandasIdRoute = AuthenticatedComandasIdRouteImport.update({
+  id: '/comandas/$id',
+  path: '/comandas/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFinanceiroIndexRoute =
+  AuthenticatedFinanceiroIndexRouteImport.update({
+    id: '/financeiro/',
+    path: '/financeiro/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFinanceiroBancosRoute =
+  AuthenticatedFinanceiroBancosRouteImport.update({
+    id: '/financeiro/bancos',
+    path: '/financeiro/bancos',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFinanceiroCartoesRoute =
+  AuthenticatedFinanceiroCartoesRouteImport.update({
+    id: '/financeiro/cartoes',
+    path: '/financeiro/cartoes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFinanceiroFluxoRoute =
+  AuthenticatedFinanceiroFluxoRouteImport.update({
+    id: '/financeiro/fluxo',
+    path: '/financeiro/fluxo',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFinanceiroPlanoRoute =
+  AuthenticatedFinanceiroPlanoRouteImport.update({
+    id: '/financeiro/plano',
+    path: '/financeiro/plano',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFinanceiroReceberRoute =
+  AuthenticatedFinanceiroReceberRouteImport.update({
+    id: '/financeiro/receber',
+    path: '/financeiro/receber',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFornecedoresIndexRoute =
+  AuthenticatedFornecedoresIndexRouteImport.update({
+    id: '/fornecedores/',
+    path: '/fornecedores/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFornecedoresIdRoute =
+  AuthenticatedFornecedoresIdRouteImport.update({
+    id: '/fornecedores/$id',
+    path: '/fornecedores/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPacotesIndexRoute =
+  AuthenticatedPacotesIndexRouteImport.update({
+    id: '/pacotes/',
+    path: '/pacotes/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPacotesIdRoute = AuthenticatedPacotesIdRouteImport.update({
+  id: '/pacotes/$id',
+  path: '/pacotes/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPacotesRelatorioRoute =
+  AuthenticatedPacotesRelatorioRouteImport.update({
+    id: '/pacotes/relatorio',
+    path: '/pacotes/relatorio',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedProdutosIndexRoute =
+  AuthenticatedProdutosIndexRouteImport.update({
+    id: '/produtos/',
+    path: '/produtos/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedProdutosIdRoute = AuthenticatedProdutosIdRouteImport.update({
+  id: '/produtos/$id',
+  path: '/produtos/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProdutosMovimentosRoute =
+  AuthenticatedProdutosMovimentosRouteImport.update({
+    id: '/produtos/movimentos',
+    path: '/produtos/movimentos',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedProfissionaisIndexRoute =
+  AuthenticatedProfissionaisIndexRouteImport.update({
+    id: '/profissionais/',
+    path: '/profissionais/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedProfissionaisIdRoute =
+  AuthenticatedProfissionaisIdRouteImport.update({
+    id: '/profissionais/$id',
+    path: '/profissionais/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRelatoriosIndexRoute =
+  AuthenticatedRelatoriosIndexRouteImport.update({
+    id: '/relatorios/',
+    path: '/relatorios/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRelatoriosAgendaRoute =
+  AuthenticatedRelatoriosAgendaRouteImport.update({
+    id: '/relatorios/agenda',
+    path: '/relatorios/agenda',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRelatoriosAlertasRoute =
+  AuthenticatedRelatoriosAlertasRouteImport.update({
+    id: '/relatorios/alertas',
+    path: '/relatorios/alertas',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRelatoriosClientesRoute =
+  AuthenticatedRelatoriosClientesRouteImport.update({
+    id: '/relatorios/clientes',
+    path: '/relatorios/clientes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRelatoriosComandasRoute =
+  AuthenticatedRelatoriosComandasRouteImport.update({
+    id: '/relatorios/comandas',
+    path: '/relatorios/comandas',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRelatoriosComprasRoute =
+  AuthenticatedRelatoriosComprasRouteImport.update({
+    id: '/relatorios/compras',
+    path: '/relatorios/compras',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRelatoriosEstoqueRoute =
+  AuthenticatedRelatoriosEstoqueRouteImport.update({
+    id: '/relatorios/estoque',
+    path: '/relatorios/estoque',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRelatoriosExtrasRoute =
+  AuthenticatedRelatoriosExtrasRouteImport.update({
+    id: '/relatorios/extras',
+    path: '/relatorios/extras',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRelatoriosFinanceiroRoute =
+  AuthenticatedRelatoriosFinanceiroRouteImport.update({
+    id: '/relatorios/financeiro',
+    path: '/relatorios/financeiro',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedServicosIndexRoute =
+  AuthenticatedServicosIndexRouteImport.update({
+    id: '/servicos/',
+    path: '/servicos/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedServicosIdRoute = AuthenticatedServicosIdRouteImport.update({
+  id: '/servicos/$id',
+  path: '/servicos/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedServicosPeriodoRoute =
+  AuthenticatedServicosPeriodoRouteImport.update({
+    id: '/servicos/periodo',
+    path: '/servicos/periodo',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiAgentWebhookRoute = ApiAgentWebhookRouteImport.update({
+  id: '/api/agent/webhook',
+  path: '/api/agent/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAgentWhatsappRoute = ApiAgentWhatsappRouteImport.update({
+  id: '/api/agent/whatsapp',
+  path: '/api/agent/whatsapp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
+  id: '/api/public/health',
+  path: '/api/public/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedPacotesVendidosIndexRoute =
+  AuthenticatedPacotesVendidosIndexRouteImport.update({
+    id: '/pacotes/vendidos/',
+    path: '/pacotes/vendidos/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPacotesVendidosIdRoute =
+  AuthenticatedPacotesVendidosIdRouteImport.update({
+    id: '/pacotes/vendidos/$id',
+    path: '/pacotes/vendidos/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedProdutosCompraIndexRoute =
+  AuthenticatedProdutosCompraIndexRouteImport.update({
+    id: '/produtos/compra/',
+    path: '/produtos/compra/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedProdutosCompraIdRoute =
+  AuthenticatedProdutosCompraIdRouteImport.update({
+    id: '/produtos/compra/$id',
+    path: '/produtos/compra/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiPublicAgentWebhookRoute = ApiPublicAgentWebhookRouteImport.update({
+  id: '/api/public/agent/webhook',
+  path: '/api/public/agent/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/entrar': typeof EntrarRoute
+  '/health': typeof HealthRoute
+  '/acesso': typeof AuthenticatedAcessoRoute
+  '/agenda': typeof AuthenticatedAgendaRoute
+  '/aniversariantes': typeof AuthenticatedAniversariantesRoute
+  '/caixa': typeof AuthenticatedCaixaRoute
+  '/comissao': typeof AuthenticatedComissaoRoute
+  '/espera': typeof AuthenticatedEsperaRoute
+  '/inicio': typeof AuthenticatedInicioRoute
+  '/lembretes': typeof AuthenticatedLembretesRoute
+  '/logs': typeof AuthenticatedLogsRoute
+  '/meu': typeof AuthenticatedMeuRoute
+  '/volta': typeof AuthenticatedVoltaRoute
+  '/cupom/$token': typeof CupomTokenRoute
+  '/agente/config': typeof AuthenticatedAgenteConfigRoute
+  '/clientes/$id': typeof AuthenticatedClientesIdRoute
+  '/clientes/origem': typeof AuthenticatedClientesOrigemRoute
+  '/comandas/$id': typeof AuthenticatedComandasIdRoute
+  '/financeiro/bancos': typeof AuthenticatedFinanceiroBancosRoute
+  '/financeiro/cartoes': typeof AuthenticatedFinanceiroCartoesRoute
+  '/financeiro/fluxo': typeof AuthenticatedFinanceiroFluxoRoute
+  '/financeiro/plano': typeof AuthenticatedFinanceiroPlanoRoute
+  '/financeiro/receber': typeof AuthenticatedFinanceiroReceberRoute
+  '/fornecedores/$id': typeof AuthenticatedFornecedoresIdRoute
+  '/pacotes/$id': typeof AuthenticatedPacotesIdRoute
+  '/pacotes/relatorio': typeof AuthenticatedPacotesRelatorioRoute
+  '/produtos/$id': typeof AuthenticatedProdutosIdRoute
+  '/produtos/movimentos': typeof AuthenticatedProdutosMovimentosRoute
+  '/profissionais/$id': typeof AuthenticatedProfissionaisIdRoute
+  '/relatorios/agenda': typeof AuthenticatedRelatoriosAgendaRoute
+  '/relatorios/alertas': typeof AuthenticatedRelatoriosAlertasRoute
+  '/relatorios/clientes': typeof AuthenticatedRelatoriosClientesRoute
+  '/relatorios/comandas': typeof AuthenticatedRelatoriosComandasRoute
+  '/relatorios/compras': typeof AuthenticatedRelatoriosComprasRoute
+  '/relatorios/estoque': typeof AuthenticatedRelatoriosEstoqueRoute
+  '/relatorios/extras': typeof AuthenticatedRelatoriosExtrasRoute
+  '/relatorios/financeiro': typeof AuthenticatedRelatoriosFinanceiroRoute
+  '/servicos/$id': typeof AuthenticatedServicosIdRoute
+  '/servicos/periodo': typeof AuthenticatedServicosPeriodoRoute
+  '/api/agent/webhook': typeof ApiAgentWebhookRoute
+  '/api/agent/whatsapp': typeof ApiAgentWhatsappRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
+  '/agente/': typeof AuthenticatedAgenteIndexRoute
+  '/clientes/': typeof AuthenticatedClientesIndexRoute
+  '/comandas/': typeof AuthenticatedComandasIndexRoute
+  '/financeiro/': typeof AuthenticatedFinanceiroIndexRoute
+  '/fornecedores/': typeof AuthenticatedFornecedoresIndexRoute
+  '/pacotes/': typeof AuthenticatedPacotesIndexRoute
+  '/produtos/': typeof AuthenticatedProdutosIndexRoute
+  '/profissionais/': typeof AuthenticatedProfissionaisIndexRoute
+  '/relatorios/': typeof AuthenticatedRelatoriosIndexRoute
+  '/servicos/': typeof AuthenticatedServicosIndexRoute
+  '/pacotes/vendidos/$id': typeof AuthenticatedPacotesVendidosIdRoute
+  '/produtos/compra/$id': typeof AuthenticatedProdutosCompraIdRoute
+  '/api/public/agent/webhook': typeof ApiPublicAgentWebhookRoute
+  '/pacotes/vendidos/': typeof AuthenticatedPacotesVendidosIndexRoute
+  '/produtos/compra/': typeof AuthenticatedProdutosCompraIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/entrar': typeof EntrarRoute
+  '/health': typeof HealthRoute
+  '/acesso': typeof AuthenticatedAcessoRoute
+  '/agenda': typeof AuthenticatedAgendaRoute
+  '/aniversariantes': typeof AuthenticatedAniversariantesRoute
+  '/caixa': typeof AuthenticatedCaixaRoute
+  '/comissao': typeof AuthenticatedComissaoRoute
+  '/espera': typeof AuthenticatedEsperaRoute
+  '/inicio': typeof AuthenticatedInicioRoute
+  '/lembretes': typeof AuthenticatedLembretesRoute
+  '/logs': typeof AuthenticatedLogsRoute
+  '/meu': typeof AuthenticatedMeuRoute
+  '/volta': typeof AuthenticatedVoltaRoute
+  '/cupom/$token': typeof CupomTokenRoute
+  '/agente/config': typeof AuthenticatedAgenteConfigRoute
+  '/clientes/$id': typeof AuthenticatedClientesIdRoute
+  '/clientes/origem': typeof AuthenticatedClientesOrigemRoute
+  '/comandas/$id': typeof AuthenticatedComandasIdRoute
+  '/financeiro/bancos': typeof AuthenticatedFinanceiroBancosRoute
+  '/financeiro/cartoes': typeof AuthenticatedFinanceiroCartoesRoute
+  '/financeiro/fluxo': typeof AuthenticatedFinanceiroFluxoRoute
+  '/financeiro/plano': typeof AuthenticatedFinanceiroPlanoRoute
+  '/financeiro/receber': typeof AuthenticatedFinanceiroReceberRoute
+  '/fornecedores/$id': typeof AuthenticatedFornecedoresIdRoute
+  '/pacotes/$id': typeof AuthenticatedPacotesIdRoute
+  '/pacotes/relatorio': typeof AuthenticatedPacotesRelatorioRoute
+  '/produtos/$id': typeof AuthenticatedProdutosIdRoute
+  '/produtos/movimentos': typeof AuthenticatedProdutosMovimentosRoute
+  '/profissionais/$id': typeof AuthenticatedProfissionaisIdRoute
+  '/relatorios/agenda': typeof AuthenticatedRelatoriosAgendaRoute
+  '/relatorios/alertas': typeof AuthenticatedRelatoriosAlertasRoute
+  '/relatorios/clientes': typeof AuthenticatedRelatoriosClientesRoute
+  '/relatorios/comandas': typeof AuthenticatedRelatoriosComandasRoute
+  '/relatorios/compras': typeof AuthenticatedRelatoriosComprasRoute
+  '/relatorios/estoque': typeof AuthenticatedRelatoriosEstoqueRoute
+  '/relatorios/extras': typeof AuthenticatedRelatoriosExtrasRoute
+  '/relatorios/financeiro': typeof AuthenticatedRelatoriosFinanceiroRoute
+  '/servicos/$id': typeof AuthenticatedServicosIdRoute
+  '/servicos/periodo': typeof AuthenticatedServicosPeriodoRoute
+  '/api/agent/webhook': typeof ApiAgentWebhookRoute
+  '/api/agent/whatsapp': typeof ApiAgentWhatsappRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
+  '/agente': typeof AuthenticatedAgenteIndexRoute
+  '/clientes': typeof AuthenticatedClientesIndexRoute
+  '/comandas': typeof AuthenticatedComandasIndexRoute
+  '/financeiro': typeof AuthenticatedFinanceiroIndexRoute
+  '/fornecedores': typeof AuthenticatedFornecedoresIndexRoute
+  '/pacotes': typeof AuthenticatedPacotesIndexRoute
+  '/produtos': typeof AuthenticatedProdutosIndexRoute
+  '/profissionais': typeof AuthenticatedProfissionaisIndexRoute
+  '/relatorios': typeof AuthenticatedRelatoriosIndexRoute
+  '/servicos': typeof AuthenticatedServicosIndexRoute
+  '/pacotes/vendidos/$id': typeof AuthenticatedPacotesVendidosIdRoute
+  '/produtos/compra/$id': typeof AuthenticatedProdutosCompraIdRoute
+  '/api/public/agent/webhook': typeof ApiPublicAgentWebhookRoute
+  '/pacotes/vendidos': typeof AuthenticatedPacotesVendidosIndexRoute
+  '/produtos/compra': typeof AuthenticatedProdutosCompraIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/entrar': typeof EntrarRoute
+  '/health': typeof HealthRoute
+  '/_authenticated/acesso': typeof AuthenticatedAcessoRoute
+  '/_authenticated/agenda': typeof AuthenticatedAgendaRoute
+  '/_authenticated/aniversariantes': typeof AuthenticatedAniversariantesRoute
+  '/_authenticated/caixa': typeof AuthenticatedCaixaRoute
+  '/_authenticated/comissao': typeof AuthenticatedComissaoRoute
+  '/_authenticated/espera': typeof AuthenticatedEsperaRoute
+  '/_authenticated/inicio': typeof AuthenticatedInicioRoute
+  '/_authenticated/lembretes': typeof AuthenticatedLembretesRoute
+  '/_authenticated/logs': typeof AuthenticatedLogsRoute
+  '/_authenticated/meu': typeof AuthenticatedMeuRoute
+  '/_authenticated/volta': typeof AuthenticatedVoltaRoute
+  '/cupom/$token': typeof CupomTokenRoute
+  '/_authenticated/agente/config': typeof AuthenticatedAgenteConfigRoute
+  '/_authenticated/clientes/$id': typeof AuthenticatedClientesIdRoute
+  '/_authenticated/clientes/origem': typeof AuthenticatedClientesOrigemRoute
+  '/_authenticated/comandas/$id': typeof AuthenticatedComandasIdRoute
+  '/_authenticated/financeiro/bancos': typeof AuthenticatedFinanceiroBancosRoute
+  '/_authenticated/financeiro/cartoes': typeof AuthenticatedFinanceiroCartoesRoute
+  '/_authenticated/financeiro/fluxo': typeof AuthenticatedFinanceiroFluxoRoute
+  '/_authenticated/financeiro/plano': typeof AuthenticatedFinanceiroPlanoRoute
+  '/_authenticated/financeiro/receber': typeof AuthenticatedFinanceiroReceberRoute
+  '/_authenticated/fornecedores/$id': typeof AuthenticatedFornecedoresIdRoute
+  '/_authenticated/pacotes/$id': typeof AuthenticatedPacotesIdRoute
+  '/_authenticated/pacotes/relatorio': typeof AuthenticatedPacotesRelatorioRoute
+  '/_authenticated/produtos/$id': typeof AuthenticatedProdutosIdRoute
+  '/_authenticated/produtos/movimentos': typeof AuthenticatedProdutosMovimentosRoute
+  '/_authenticated/profissionais/$id': typeof AuthenticatedProfissionaisIdRoute
+  '/_authenticated/relatorios/agenda': typeof AuthenticatedRelatoriosAgendaRoute
+  '/_authenticated/relatorios/alertas': typeof AuthenticatedRelatoriosAlertasRoute
+  '/_authenticated/relatorios/clientes': typeof AuthenticatedRelatoriosClientesRoute
+  '/_authenticated/relatorios/comandas': typeof AuthenticatedRelatoriosComandasRoute
+  '/_authenticated/relatorios/compras': typeof AuthenticatedRelatoriosComprasRoute
+  '/_authenticated/relatorios/estoque': typeof AuthenticatedRelatoriosEstoqueRoute
+  '/_authenticated/relatorios/extras': typeof AuthenticatedRelatoriosExtrasRoute
+  '/_authenticated/relatorios/financeiro': typeof AuthenticatedRelatoriosFinanceiroRoute
+  '/_authenticated/servicos/$id': typeof AuthenticatedServicosIdRoute
+  '/_authenticated/servicos/periodo': typeof AuthenticatedServicosPeriodoRoute
+  '/api/agent/webhook': typeof ApiAgentWebhookRoute
+  '/api/agent/whatsapp': typeof ApiAgentWhatsappRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
+  '/_authenticated/agente/': typeof AuthenticatedAgenteIndexRoute
+  '/_authenticated/clientes/': typeof AuthenticatedClientesIndexRoute
+  '/_authenticated/comandas/': typeof AuthenticatedComandasIndexRoute
+  '/_authenticated/financeiro/': typeof AuthenticatedFinanceiroIndexRoute
+  '/_authenticated/fornecedores/': typeof AuthenticatedFornecedoresIndexRoute
+  '/_authenticated/pacotes/': typeof AuthenticatedPacotesIndexRoute
+  '/_authenticated/produtos/': typeof AuthenticatedProdutosIndexRoute
+  '/_authenticated/profissionais/': typeof AuthenticatedProfissionaisIndexRoute
+  '/_authenticated/relatorios/': typeof AuthenticatedRelatoriosIndexRoute
+  '/_authenticated/servicos/': typeof AuthenticatedServicosIndexRoute
+  '/_authenticated/pacotes/vendidos/$id': typeof AuthenticatedPacotesVendidosIdRoute
+  '/_authenticated/produtos/compra/$id': typeof AuthenticatedProdutosCompraIdRoute
+  '/api/public/agent/webhook': typeof ApiPublicAgentWebhookRoute
+  '/_authenticated/pacotes/vendidos/': typeof AuthenticatedPacotesVendidosIndexRoute
+  '/_authenticated/produtos/compra/': typeof AuthenticatedProdutosCompraIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/entrar'
+    | '/health'
+    | '/acesso'
+    | '/agenda'
+    | '/aniversariantes'
+    | '/caixa'
+    | '/comissao'
+    | '/espera'
+    | '/inicio'
+    | '/lembretes'
+    | '/logs'
+    | '/meu'
+    | '/volta'
+    | '/cupom/$token'
+    | '/agente/config'
+    | '/clientes/$id'
+    | '/clientes/origem'
+    | '/comandas/$id'
+    | '/financeiro/bancos'
+    | '/financeiro/cartoes'
+    | '/financeiro/fluxo'
+    | '/financeiro/plano'
+    | '/financeiro/receber'
+    | '/fornecedores/$id'
+    | '/pacotes/$id'
+    | '/pacotes/relatorio'
+    | '/produtos/$id'
+    | '/produtos/movimentos'
+    | '/profissionais/$id'
+    | '/relatorios/agenda'
+    | '/relatorios/alertas'
+    | '/relatorios/clientes'
+    | '/relatorios/comandas'
+    | '/relatorios/compras'
+    | '/relatorios/estoque'
+    | '/relatorios/extras'
+    | '/relatorios/financeiro'
+    | '/servicos/$id'
+    | '/servicos/periodo'
+    | '/api/agent/webhook'
+    | '/api/agent/whatsapp'
+    | '/api/public/health'
+    | '/agente/'
+    | '/clientes/'
+    | '/comandas/'
+    | '/financeiro/'
+    | '/fornecedores/'
+    | '/pacotes/'
+    | '/produtos/'
+    | '/profissionais/'
+    | '/relatorios/'
+    | '/servicos/'
+    | '/pacotes/vendidos/$id'
+    | '/produtos/compra/$id'
+    | '/api/public/agent/webhook'
+    | '/pacotes/vendidos/'
+    | '/produtos/compra/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/entrar'
+    | '/health'
+    | '/acesso'
+    | '/agenda'
+    | '/aniversariantes'
+    | '/caixa'
+    | '/comissao'
+    | '/espera'
+    | '/inicio'
+    | '/lembretes'
+    | '/logs'
+    | '/meu'
+    | '/volta'
+    | '/cupom/$token'
+    | '/agente/config'
+    | '/clientes/$id'
+    | '/clientes/origem'
+    | '/comandas/$id'
+    | '/financeiro/bancos'
+    | '/financeiro/cartoes'
+    | '/financeiro/fluxo'
+    | '/financeiro/plano'
+    | '/financeiro/receber'
+    | '/fornecedores/$id'
+    | '/pacotes/$id'
+    | '/pacotes/relatorio'
+    | '/produtos/$id'
+    | '/produtos/movimentos'
+    | '/profissionais/$id'
+    | '/relatorios/agenda'
+    | '/relatorios/alertas'
+    | '/relatorios/clientes'
+    | '/relatorios/comandas'
+    | '/relatorios/compras'
+    | '/relatorios/estoque'
+    | '/relatorios/extras'
+    | '/relatorios/financeiro'
+    | '/servicos/$id'
+    | '/servicos/periodo'
+    | '/api/agent/webhook'
+    | '/api/agent/whatsapp'
+    | '/api/public/health'
+    | '/agente'
+    | '/clientes'
+    | '/comandas'
+    | '/financeiro'
+    | '/fornecedores'
+    | '/pacotes'
+    | '/produtos'
+    | '/profissionais'
+    | '/relatorios'
+    | '/servicos'
+    | '/pacotes/vendidos/$id'
+    | '/produtos/compra/$id'
+    | '/api/public/agent/webhook'
+    | '/pacotes/vendidos'
+    | '/produtos/compra'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/entrar'
+    | '/health'
+    | '/_authenticated/acesso'
+    | '/_authenticated/agenda'
+    | '/_authenticated/aniversariantes'
+    | '/_authenticated/caixa'
+    | '/_authenticated/comissao'
+    | '/_authenticated/espera'
+    | '/_authenticated/inicio'
+    | '/_authenticated/lembretes'
+    | '/_authenticated/logs'
+    | '/_authenticated/meu'
+    | '/_authenticated/volta'
+    | '/cupom/$token'
+    | '/_authenticated/agente/config'
+    | '/_authenticated/clientes/$id'
+    | '/_authenticated/clientes/origem'
+    | '/_authenticated/comandas/$id'
+    | '/_authenticated/financeiro/bancos'
+    | '/_authenticated/financeiro/cartoes'
+    | '/_authenticated/financeiro/fluxo'
+    | '/_authenticated/financeiro/plano'
+    | '/_authenticated/financeiro/receber'
+    | '/_authenticated/fornecedores/$id'
+    | '/_authenticated/pacotes/$id'
+    | '/_authenticated/pacotes/relatorio'
+    | '/_authenticated/produtos/$id'
+    | '/_authenticated/produtos/movimentos'
+    | '/_authenticated/profissionais/$id'
+    | '/_authenticated/relatorios/agenda'
+    | '/_authenticated/relatorios/alertas'
+    | '/_authenticated/relatorios/clientes'
+    | '/_authenticated/relatorios/comandas'
+    | '/_authenticated/relatorios/compras'
+    | '/_authenticated/relatorios/estoque'
+    | '/_authenticated/relatorios/extras'
+    | '/_authenticated/relatorios/financeiro'
+    | '/_authenticated/servicos/$id'
+    | '/_authenticated/servicos/periodo'
+    | '/api/agent/webhook'
+    | '/api/agent/whatsapp'
+    | '/api/public/health'
+    | '/_authenticated/agente/'
+    | '/_authenticated/clientes/'
+    | '/_authenticated/comandas/'
+    | '/_authenticated/financeiro/'
+    | '/_authenticated/fornecedores/'
+    | '/_authenticated/pacotes/'
+    | '/_authenticated/produtos/'
+    | '/_authenticated/profissionais/'
+    | '/_authenticated/relatorios/'
+    | '/_authenticated/servicos/'
+    | '/_authenticated/pacotes/vendidos/$id'
+    | '/_authenticated/produtos/compra/$id'
+    | '/api/public/agent/webhook'
+    | '/_authenticated/pacotes/vendidos/'
+    | '/_authenticated/produtos/compra/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  EntrarRoute: typeof EntrarRoute
+  HealthRoute: typeof HealthRoute
+  CupomTokenRoute: typeof CupomTokenRoute
+  ApiAgentWebhookRoute: typeof ApiAgentWebhookRoute
+  ApiAgentWhatsappRoute: typeof ApiAgentWhatsappRoute
+  ApiPublicHealthRoute: typeof ApiPublicHealthRoute
+  ApiPublicAgentWebhookRoute: typeof ApiPublicAgentWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +786,536 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entrar': {
+      id: '/entrar'
+      path: '/entrar'
+      fullPath: '/entrar'
+      preLoaderRoute: typeof EntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/health': {
+      id: '/health'
+      path: '/health'
+      fullPath: '/health'
+      preLoaderRoute: typeof HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/acesso': {
+      id: '/_authenticated/acesso'
+      path: '/acesso'
+      fullPath: '/acesso'
+      preLoaderRoute: typeof AuthenticatedAcessoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/agenda': {
+      id: '/_authenticated/agenda'
+      path: '/agenda'
+      fullPath: '/agenda'
+      preLoaderRoute: typeof AuthenticatedAgendaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/aniversariantes': {
+      id: '/_authenticated/aniversariantes'
+      path: '/aniversariantes'
+      fullPath: '/aniversariantes'
+      preLoaderRoute: typeof AuthenticatedAniversariantesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/caixa': {
+      id: '/_authenticated/caixa'
+      path: '/caixa'
+      fullPath: '/caixa'
+      preLoaderRoute: typeof AuthenticatedCaixaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/comissao': {
+      id: '/_authenticated/comissao'
+      path: '/comissao'
+      fullPath: '/comissao'
+      preLoaderRoute: typeof AuthenticatedComissaoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/espera': {
+      id: '/_authenticated/espera'
+      path: '/espera'
+      fullPath: '/espera'
+      preLoaderRoute: typeof AuthenticatedEsperaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/inicio': {
+      id: '/_authenticated/inicio'
+      path: '/inicio'
+      fullPath: '/inicio'
+      preLoaderRoute: typeof AuthenticatedInicioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/lembretes': {
+      id: '/_authenticated/lembretes'
+      path: '/lembretes'
+      fullPath: '/lembretes'
+      preLoaderRoute: typeof AuthenticatedLembretesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/logs': {
+      id: '/_authenticated/logs'
+      path: '/logs'
+      fullPath: '/logs'
+      preLoaderRoute: typeof AuthenticatedLogsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/meu': {
+      id: '/_authenticated/meu'
+      path: '/meu'
+      fullPath: '/meu'
+      preLoaderRoute: typeof AuthenticatedMeuRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/volta': {
+      id: '/_authenticated/volta'
+      path: '/volta'
+      fullPath: '/volta'
+      preLoaderRoute: typeof AuthenticatedVoltaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/cupom/$token': {
+      id: '/cupom/$token'
+      path: '/cupom/$token'
+      fullPath: '/cupom/$token'
+      preLoaderRoute: typeof CupomTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/agente/': {
+      id: '/_authenticated/agente/'
+      path: '/agente'
+      fullPath: '/agente/'
+      preLoaderRoute: typeof AuthenticatedAgenteIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/agente/config': {
+      id: '/_authenticated/agente/config'
+      path: '/agente/config'
+      fullPath: '/agente/config'
+      preLoaderRoute: typeof AuthenticatedAgenteConfigRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/clientes/': {
+      id: '/_authenticated/clientes/'
+      path: '/clientes'
+      fullPath: '/clientes/'
+      preLoaderRoute: typeof AuthenticatedClientesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/clientes/$id': {
+      id: '/_authenticated/clientes/$id'
+      path: '/clientes/$id'
+      fullPath: '/clientes/$id'
+      preLoaderRoute: typeof AuthenticatedClientesIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/clientes/origem': {
+      id: '/_authenticated/clientes/origem'
+      path: '/clientes/origem'
+      fullPath: '/clientes/origem'
+      preLoaderRoute: typeof AuthenticatedClientesOrigemRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/comandas/': {
+      id: '/_authenticated/comandas/'
+      path: '/comandas'
+      fullPath: '/comandas/'
+      preLoaderRoute: typeof AuthenticatedComandasIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/comandas/$id': {
+      id: '/_authenticated/comandas/$id'
+      path: '/comandas/$id'
+      fullPath: '/comandas/$id'
+      preLoaderRoute: typeof AuthenticatedComandasIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/financeiro/': {
+      id: '/_authenticated/financeiro/'
+      path: '/financeiro'
+      fullPath: '/financeiro/'
+      preLoaderRoute: typeof AuthenticatedFinanceiroIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/financeiro/bancos': {
+      id: '/_authenticated/financeiro/bancos'
+      path: '/financeiro/bancos'
+      fullPath: '/financeiro/bancos'
+      preLoaderRoute: typeof AuthenticatedFinanceiroBancosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/financeiro/cartoes': {
+      id: '/_authenticated/financeiro/cartoes'
+      path: '/financeiro/cartoes'
+      fullPath: '/financeiro/cartoes'
+      preLoaderRoute: typeof AuthenticatedFinanceiroCartoesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/financeiro/fluxo': {
+      id: '/_authenticated/financeiro/fluxo'
+      path: '/financeiro/fluxo'
+      fullPath: '/financeiro/fluxo'
+      preLoaderRoute: typeof AuthenticatedFinanceiroFluxoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/financeiro/plano': {
+      id: '/_authenticated/financeiro/plano'
+      path: '/financeiro/plano'
+      fullPath: '/financeiro/plano'
+      preLoaderRoute: typeof AuthenticatedFinanceiroPlanoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/financeiro/receber': {
+      id: '/_authenticated/financeiro/receber'
+      path: '/financeiro/receber'
+      fullPath: '/financeiro/receber'
+      preLoaderRoute: typeof AuthenticatedFinanceiroReceberRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/fornecedores/': {
+      id: '/_authenticated/fornecedores/'
+      path: '/fornecedores'
+      fullPath: '/fornecedores/'
+      preLoaderRoute: typeof AuthenticatedFornecedoresIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/fornecedores/$id': {
+      id: '/_authenticated/fornecedores/$id'
+      path: '/fornecedores/$id'
+      fullPath: '/fornecedores/$id'
+      preLoaderRoute: typeof AuthenticatedFornecedoresIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pacotes/': {
+      id: '/_authenticated/pacotes/'
+      path: '/pacotes'
+      fullPath: '/pacotes/'
+      preLoaderRoute: typeof AuthenticatedPacotesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pacotes/$id': {
+      id: '/_authenticated/pacotes/$id'
+      path: '/pacotes/$id'
+      fullPath: '/pacotes/$id'
+      preLoaderRoute: typeof AuthenticatedPacotesIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pacotes/relatorio': {
+      id: '/_authenticated/pacotes/relatorio'
+      path: '/pacotes/relatorio'
+      fullPath: '/pacotes/relatorio'
+      preLoaderRoute: typeof AuthenticatedPacotesRelatorioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/produtos/': {
+      id: '/_authenticated/produtos/'
+      path: '/produtos'
+      fullPath: '/produtos/'
+      preLoaderRoute: typeof AuthenticatedProdutosIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/produtos/$id': {
+      id: '/_authenticated/produtos/$id'
+      path: '/produtos/$id'
+      fullPath: '/produtos/$id'
+      preLoaderRoute: typeof AuthenticatedProdutosIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/produtos/movimentos': {
+      id: '/_authenticated/produtos/movimentos'
+      path: '/produtos/movimentos'
+      fullPath: '/produtos/movimentos'
+      preLoaderRoute: typeof AuthenticatedProdutosMovimentosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profissionais/': {
+      id: '/_authenticated/profissionais/'
+      path: '/profissionais'
+      fullPath: '/profissionais/'
+      preLoaderRoute: typeof AuthenticatedProfissionaisIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profissionais/$id': {
+      id: '/_authenticated/profissionais/$id'
+      path: '/profissionais/$id'
+      fullPath: '/profissionais/$id'
+      preLoaderRoute: typeof AuthenticatedProfissionaisIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/relatorios/': {
+      id: '/_authenticated/relatorios/'
+      path: '/relatorios'
+      fullPath: '/relatorios/'
+      preLoaderRoute: typeof AuthenticatedRelatoriosIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/relatorios/agenda': {
+      id: '/_authenticated/relatorios/agenda'
+      path: '/relatorios/agenda'
+      fullPath: '/relatorios/agenda'
+      preLoaderRoute: typeof AuthenticatedRelatoriosAgendaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/relatorios/alertas': {
+      id: '/_authenticated/relatorios/alertas'
+      path: '/relatorios/alertas'
+      fullPath: '/relatorios/alertas'
+      preLoaderRoute: typeof AuthenticatedRelatoriosAlertasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/relatorios/clientes': {
+      id: '/_authenticated/relatorios/clientes'
+      path: '/relatorios/clientes'
+      fullPath: '/relatorios/clientes'
+      preLoaderRoute: typeof AuthenticatedRelatoriosClientesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/relatorios/comandas': {
+      id: '/_authenticated/relatorios/comandas'
+      path: '/relatorios/comandas'
+      fullPath: '/relatorios/comandas'
+      preLoaderRoute: typeof AuthenticatedRelatoriosComandasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/relatorios/compras': {
+      id: '/_authenticated/relatorios/compras'
+      path: '/relatorios/compras'
+      fullPath: '/relatorios/compras'
+      preLoaderRoute: typeof AuthenticatedRelatoriosComprasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/relatorios/estoque': {
+      id: '/_authenticated/relatorios/estoque'
+      path: '/relatorios/estoque'
+      fullPath: '/relatorios/estoque'
+      preLoaderRoute: typeof AuthenticatedRelatoriosEstoqueRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/relatorios/extras': {
+      id: '/_authenticated/relatorios/extras'
+      path: '/relatorios/extras'
+      fullPath: '/relatorios/extras'
+      preLoaderRoute: typeof AuthenticatedRelatoriosExtrasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/relatorios/financeiro': {
+      id: '/_authenticated/relatorios/financeiro'
+      path: '/relatorios/financeiro'
+      fullPath: '/relatorios/financeiro'
+      preLoaderRoute: typeof AuthenticatedRelatoriosFinanceiroRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/servicos/': {
+      id: '/_authenticated/servicos/'
+      path: '/servicos'
+      fullPath: '/servicos/'
+      preLoaderRoute: typeof AuthenticatedServicosIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/servicos/$id': {
+      id: '/_authenticated/servicos/$id'
+      path: '/servicos/$id'
+      fullPath: '/servicos/$id'
+      preLoaderRoute: typeof AuthenticatedServicosIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/servicos/periodo': {
+      id: '/_authenticated/servicos/periodo'
+      path: '/servicos/periodo'
+      fullPath: '/servicos/periodo'
+      preLoaderRoute: typeof AuthenticatedServicosPeriodoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/agent/webhook': {
+      id: '/api/agent/webhook'
+      path: '/api/agent/webhook'
+      fullPath: '/api/agent/webhook'
+      preLoaderRoute: typeof ApiAgentWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/agent/whatsapp': {
+      id: '/api/agent/whatsapp'
+      path: '/api/agent/whatsapp'
+      fullPath: '/api/agent/whatsapp'
+      preLoaderRoute: typeof ApiAgentWhatsappRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/health': {
+      id: '/api/public/health'
+      path: '/api/public/health'
+      fullPath: '/api/public/health'
+      preLoaderRoute: typeof ApiPublicHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/pacotes/vendidos/': {
+      id: '/_authenticated/pacotes/vendidos/'
+      path: '/pacotes/vendidos'
+      fullPath: '/pacotes/vendidos/'
+      preLoaderRoute: typeof AuthenticatedPacotesVendidosIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pacotes/vendidos/$id': {
+      id: '/_authenticated/pacotes/vendidos/$id'
+      path: '/pacotes/vendidos/$id'
+      fullPath: '/pacotes/vendidos/$id'
+      preLoaderRoute: typeof AuthenticatedPacotesVendidosIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/produtos/compra/': {
+      id: '/_authenticated/produtos/compra/'
+      path: '/produtos/compra'
+      fullPath: '/produtos/compra/'
+      preLoaderRoute: typeof AuthenticatedProdutosCompraIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/produtos/compra/$id': {
+      id: '/_authenticated/produtos/compra/$id'
+      path: '/produtos/compra/$id'
+      fullPath: '/produtos/compra/$id'
+      preLoaderRoute: typeof AuthenticatedProdutosCompraIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/agent/webhook': {
+      id: '/api/public/agent/webhook'
+      path: '/api/public/agent/webhook'
+      fullPath: '/api/public/agent/webhook'
+      preLoaderRoute: typeof ApiPublicAgentWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAcessoRoute: typeof AuthenticatedAcessoRoute
+  AuthenticatedAgendaRoute: typeof AuthenticatedAgendaRoute
+  AuthenticatedAniversariantesRoute: typeof AuthenticatedAniversariantesRoute
+  AuthenticatedCaixaRoute: typeof AuthenticatedCaixaRoute
+  AuthenticatedComissaoRoute: typeof AuthenticatedComissaoRoute
+  AuthenticatedEsperaRoute: typeof AuthenticatedEsperaRoute
+  AuthenticatedInicioRoute: typeof AuthenticatedInicioRoute
+  AuthenticatedLembretesRoute: typeof AuthenticatedLembretesRoute
+  AuthenticatedLogsRoute: typeof AuthenticatedLogsRoute
+  AuthenticatedMeuRoute: typeof AuthenticatedMeuRoute
+  AuthenticatedVoltaRoute: typeof AuthenticatedVoltaRoute
+  AuthenticatedAgenteConfigRoute: typeof AuthenticatedAgenteConfigRoute
+  AuthenticatedClientesIdRoute: typeof AuthenticatedClientesIdRoute
+  AuthenticatedClientesOrigemRoute: typeof AuthenticatedClientesOrigemRoute
+  AuthenticatedComandasIdRoute: typeof AuthenticatedComandasIdRoute
+  AuthenticatedFinanceiroBancosRoute: typeof AuthenticatedFinanceiroBancosRoute
+  AuthenticatedFinanceiroCartoesRoute: typeof AuthenticatedFinanceiroCartoesRoute
+  AuthenticatedFinanceiroFluxoRoute: typeof AuthenticatedFinanceiroFluxoRoute
+  AuthenticatedFinanceiroPlanoRoute: typeof AuthenticatedFinanceiroPlanoRoute
+  AuthenticatedFinanceiroReceberRoute: typeof AuthenticatedFinanceiroReceberRoute
+  AuthenticatedFornecedoresIdRoute: typeof AuthenticatedFornecedoresIdRoute
+  AuthenticatedPacotesIdRoute: typeof AuthenticatedPacotesIdRoute
+  AuthenticatedPacotesRelatorioRoute: typeof AuthenticatedPacotesRelatorioRoute
+  AuthenticatedProdutosIdRoute: typeof AuthenticatedProdutosIdRoute
+  AuthenticatedProdutosMovimentosRoute: typeof AuthenticatedProdutosMovimentosRoute
+  AuthenticatedProfissionaisIdRoute: typeof AuthenticatedProfissionaisIdRoute
+  AuthenticatedRelatoriosAgendaRoute: typeof AuthenticatedRelatoriosAgendaRoute
+  AuthenticatedRelatoriosAlertasRoute: typeof AuthenticatedRelatoriosAlertasRoute
+  AuthenticatedRelatoriosClientesRoute: typeof AuthenticatedRelatoriosClientesRoute
+  AuthenticatedRelatoriosComandasRoute: typeof AuthenticatedRelatoriosComandasRoute
+  AuthenticatedRelatoriosComprasRoute: typeof AuthenticatedRelatoriosComprasRoute
+  AuthenticatedRelatoriosEstoqueRoute: typeof AuthenticatedRelatoriosEstoqueRoute
+  AuthenticatedRelatoriosExtrasRoute: typeof AuthenticatedRelatoriosExtrasRoute
+  AuthenticatedRelatoriosFinanceiroRoute: typeof AuthenticatedRelatoriosFinanceiroRoute
+  AuthenticatedServicosIdRoute: typeof AuthenticatedServicosIdRoute
+  AuthenticatedServicosPeriodoRoute: typeof AuthenticatedServicosPeriodoRoute
+  AuthenticatedAgenteIndexRoute: typeof AuthenticatedAgenteIndexRoute
+  AuthenticatedClientesIndexRoute: typeof AuthenticatedClientesIndexRoute
+  AuthenticatedComandasIndexRoute: typeof AuthenticatedComandasIndexRoute
+  AuthenticatedFinanceiroIndexRoute: typeof AuthenticatedFinanceiroIndexRoute
+  AuthenticatedFornecedoresIndexRoute: typeof AuthenticatedFornecedoresIndexRoute
+  AuthenticatedPacotesIndexRoute: typeof AuthenticatedPacotesIndexRoute
+  AuthenticatedProdutosIndexRoute: typeof AuthenticatedProdutosIndexRoute
+  AuthenticatedProfissionaisIndexRoute: typeof AuthenticatedProfissionaisIndexRoute
+  AuthenticatedRelatoriosIndexRoute: typeof AuthenticatedRelatoriosIndexRoute
+  AuthenticatedServicosIndexRoute: typeof AuthenticatedServicosIndexRoute
+  AuthenticatedPacotesVendidosIdRoute: typeof AuthenticatedPacotesVendidosIdRoute
+  AuthenticatedProdutosCompraIdRoute: typeof AuthenticatedProdutosCompraIdRoute
+  AuthenticatedPacotesVendidosIndexRoute: typeof AuthenticatedPacotesVendidosIndexRoute
+  AuthenticatedProdutosCompraIndexRoute: typeof AuthenticatedProdutosCompraIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAcessoRoute: AuthenticatedAcessoRoute,
+  AuthenticatedAgendaRoute: AuthenticatedAgendaRoute,
+  AuthenticatedAniversariantesRoute: AuthenticatedAniversariantesRoute,
+  AuthenticatedCaixaRoute: AuthenticatedCaixaRoute,
+  AuthenticatedComissaoRoute: AuthenticatedComissaoRoute,
+  AuthenticatedEsperaRoute: AuthenticatedEsperaRoute,
+  AuthenticatedInicioRoute: AuthenticatedInicioRoute,
+  AuthenticatedLembretesRoute: AuthenticatedLembretesRoute,
+  AuthenticatedLogsRoute: AuthenticatedLogsRoute,
+  AuthenticatedMeuRoute: AuthenticatedMeuRoute,
+  AuthenticatedVoltaRoute: AuthenticatedVoltaRoute,
+  AuthenticatedAgenteConfigRoute: AuthenticatedAgenteConfigRoute,
+  AuthenticatedClientesIdRoute: AuthenticatedClientesIdRoute,
+  AuthenticatedClientesOrigemRoute: AuthenticatedClientesOrigemRoute,
+  AuthenticatedComandasIdRoute: AuthenticatedComandasIdRoute,
+  AuthenticatedFinanceiroBancosRoute: AuthenticatedFinanceiroBancosRoute,
+  AuthenticatedFinanceiroCartoesRoute: AuthenticatedFinanceiroCartoesRoute,
+  AuthenticatedFinanceiroFluxoRoute: AuthenticatedFinanceiroFluxoRoute,
+  AuthenticatedFinanceiroPlanoRoute: AuthenticatedFinanceiroPlanoRoute,
+  AuthenticatedFinanceiroReceberRoute: AuthenticatedFinanceiroReceberRoute,
+  AuthenticatedFornecedoresIdRoute: AuthenticatedFornecedoresIdRoute,
+  AuthenticatedPacotesIdRoute: AuthenticatedPacotesIdRoute,
+  AuthenticatedPacotesRelatorioRoute: AuthenticatedPacotesRelatorioRoute,
+  AuthenticatedProdutosIdRoute: AuthenticatedProdutosIdRoute,
+  AuthenticatedProdutosMovimentosRoute: AuthenticatedProdutosMovimentosRoute,
+  AuthenticatedProfissionaisIdRoute: AuthenticatedProfissionaisIdRoute,
+  AuthenticatedRelatoriosAgendaRoute: AuthenticatedRelatoriosAgendaRoute,
+  AuthenticatedRelatoriosAlertasRoute: AuthenticatedRelatoriosAlertasRoute,
+  AuthenticatedRelatoriosClientesRoute: AuthenticatedRelatoriosClientesRoute,
+  AuthenticatedRelatoriosComandasRoute: AuthenticatedRelatoriosComandasRoute,
+  AuthenticatedRelatoriosComprasRoute: AuthenticatedRelatoriosComprasRoute,
+  AuthenticatedRelatoriosEstoqueRoute: AuthenticatedRelatoriosEstoqueRoute,
+  AuthenticatedRelatoriosExtrasRoute: AuthenticatedRelatoriosExtrasRoute,
+  AuthenticatedRelatoriosFinanceiroRoute:
+    AuthenticatedRelatoriosFinanceiroRoute,
+  AuthenticatedServicosIdRoute: AuthenticatedServicosIdRoute,
+  AuthenticatedServicosPeriodoRoute: AuthenticatedServicosPeriodoRoute,
+  AuthenticatedAgenteIndexRoute: AuthenticatedAgenteIndexRoute,
+  AuthenticatedClientesIndexRoute: AuthenticatedClientesIndexRoute,
+  AuthenticatedComandasIndexRoute: AuthenticatedComandasIndexRoute,
+  AuthenticatedFinanceiroIndexRoute: AuthenticatedFinanceiroIndexRoute,
+  AuthenticatedFornecedoresIndexRoute: AuthenticatedFornecedoresIndexRoute,
+  AuthenticatedPacotesIndexRoute: AuthenticatedPacotesIndexRoute,
+  AuthenticatedProdutosIndexRoute: AuthenticatedProdutosIndexRoute,
+  AuthenticatedProfissionaisIndexRoute: AuthenticatedProfissionaisIndexRoute,
+  AuthenticatedRelatoriosIndexRoute: AuthenticatedRelatoriosIndexRoute,
+  AuthenticatedServicosIndexRoute: AuthenticatedServicosIndexRoute,
+  AuthenticatedPacotesVendidosIdRoute: AuthenticatedPacotesVendidosIdRoute,
+  AuthenticatedProdutosCompraIdRoute: AuthenticatedProdutosCompraIdRoute,
+  AuthenticatedPacotesVendidosIndexRoute:
+    AuthenticatedPacotesVendidosIndexRoute,
+  AuthenticatedProdutosCompraIndexRoute: AuthenticatedProdutosCompraIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  EntrarRoute: EntrarRoute,
+  HealthRoute: HealthRoute,
+  CupomTokenRoute: CupomTokenRoute,
+  ApiAgentWebhookRoute: ApiAgentWebhookRoute,
+  ApiAgentWhatsappRoute: ApiAgentWhatsappRoute,
+  ApiPublicHealthRoute: ApiPublicHealthRoute,
+  ApiPublicAgentWebhookRoute: ApiPublicAgentWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
